@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:874209657d4e9f2cfeb133d32dd0bd8ffe351dbaf2a573a46d74d6b55899ee9c",
+  "claims": [
+    {
+      "id": "claim_d704a148e8c04bc1a723b67e40916d7c",
+      "statement": "Release signing reads storeFile, storePassword, keyAlias and keyPassword from a root keystore.properties file; when that file is missing or empty the release signing config stays unset and the release APK is built unsigned.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle#L38-L66",
+          "version": "repo-lines-v1:sha256:9f2331a5ec65c1d297581397629cba6eb5b9601f57d055bd0984395e1455b92f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YjYxOGE4MDc0YjEyMDNmYmFiMGUxNjk2ZGE3ZWE5YTM5ZjNlZTNkZTIwNWY2MzljMDJhYTI4NjkwN2M2OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTUxZDJmNWFjZmE3ZDIyMGRkZTI1MjhjNzE5OWQ3YTg4YzJmNTlmNTBiOWNhYWVlNGI1ODdlNzI0M2ZlYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MWM2YjQwODYxOTE3ODg5YzdlYTM0ZDdkMzVjYjlhMzlkOTJlMjQwZjI5ODU2NDE1ZTliYzU1MDk3NTI0ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYzJkNTEwNmM4NWM1MGFhNzZhNjY5OThiODdkM2RhNjgxNDVjNzc3YTQ5YjJiOTlmMmNkZjU2MjRmNzhhNzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c058623762cb42cca62156db923fb508",
+      "statement": "The build targets Java 17 (source, target and Kotlin jvmTarget), compileSdk and targetSdk 35 and minSdk 24, and the release build type is minified while debug uses an application id suffix .debug.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle#L10-L35",
+          "version": "repo-lines-v1:sha256:0bdf64deb60511ee5cc49b2d23536c34bccda58f27370f61377cb02ad8a74e53:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ODZmZWU5MzQ0ODYzOGJkYTE3MmNjMTBlZDI1M2FmMjk0MzlhYjBiYjQ0ZjRmZGM4YmVkNDIwZTQ4NjIzY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZWVlNWViNjU5ZjMyNmJkNjliMDljMGVhYTJkZmUxNTJhNTNhMDkwNTRjZTFkZjMxZTczOTQwMTUwNzczNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2NWRhOTY5ZWJlOTkwODJiZmFjNjhjM2QyYzNmYmEwYzRiZjBiNzUwMTA5MTlkODhkNzZmMGYzZDdkZjg3NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyMjY0MDU3MDUwOGZlNjAwZTgwMmQ4YjFjYWMyYjViZDEyZGI5M2M0YmVkZTRmNmRlNGJiNWUzYTQxODRkYjEifQ"
+        },
+        {
+          "resource": "repo://app/build.gradle#L55-L74",
+          "version": "repo-lines-v1:sha256:0ebcab3c86148c820733193f57b7f81792694b2a5e5c611672239426fd84b688:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTUxZDJmNWFjZmE3ZDIyMGRkZTI1MjhjNzE5OWQ3YTg4YzJmNTlmNTBiOWNhYWVlNGI1ODdlNzI0M2ZlYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MjI1MWMwNDFiYTE2M2I0M2Y0M2QyMzRkMGVjNGM1ZTBkNWQyNDM1NTJmNmE3ZTVlYmM4OGVlZjViY2U5NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZDhhOWQyMWRlNGQ0Yjc5YmQxYzVmY2I1NDI5MTgwOGI3MTIxZjBkOWJiOGUzMTdhODM3ODFkNmEzZmMxMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZDA1YTA4NDgyNWRjNjk4OTdkMGIyNzI3NjY3OGUzZGMwZDY2MjYyMDc4N2VhNmUzY2Y4YjE4MWZlNTY4MzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6b5af6055ec44e8bab6ff9203c2c4ee",
+      "statement": "versionCode and versionName are set in app/build.gradle and each release adds a changelogversion entry to app/src/main/res/raw/changelog.xml, which MainActivity shows on the first run of a new version.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle#L26-L32",
+          "version": "repo-lines-v1:sha256:81046daaab065b8a1d2acbed17b0b2d1f497f7a9f2df280aab57e67a7866b57d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGViZTRjYzE5OTRhMmQ0NzkwNDVhNjNlZTNjM2I1MjI5OThjMDgzOThkNWUyMjUyMjMzNTllYTBjY2IwNTU5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhkYzcxMjY2NGRlZTJlZmEyMDFkYWQ0ZWU2YzBmYWNiMWYzYjYzYTA3ZTZhMGNhNjUwZDkzZjk5YTJiNWNjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ4MzBhZmMwMmJmZmMxYjdhNGJkMmQ3YTExMTZlNjYzZjBlOGJkZmM0ZDhlN2U4MDMyOWM1N2Y0NmM3MTc2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJmZGI3ODdlMDFlMjA2OTE1YzhhOTFlNmJjNTc0Y2QwY2IzMTNjOTA1NTc0Y2JhZjk3NGUyNjliNTYwMWI5YyJ9"
+        },
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/main/MainActivity.kt#L49-L49",
+          "version": "repo-lines-v1:sha256:f780a6975bb879b3b1bdea952fc5a853e722456ea74bc3a8a9a796fa6da6268b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc4MGE2OTc1YmI4NzliM2IxYmRlYTk1MmZjNWE4NTNlNzIyNDU2ZWE3NGJjM2E4YTlhNzk2ZmE2ZGE2MjY4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc4MGE2OTc1YmI4NzliM2IxYmRlYTk1MmZjNWE4NTNlNzIyNDU2ZWE3NGJjM2E4YTlhNzk2ZmE2ZGE2MjY4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjEyMGM4ZTQ3ODVjNGVjMTY4MGQ2MDk2NmY5YTBhMDdiOTkwNmU4ZDJlZjcyMjVhMWQ2ZjkyNDRhMDkzOTNjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTE5NjAwZjg3ODM0YTAzMjhkZmUyZDc2M2I3MDQ1ZDYxMGExYzkxMzg3ZGNhMDg4ZWM5NDdlMTYwMTM3NmM5ZCJ9"
+        },
+        {
+          "resource": "repo://app/src/main/res/raw/changelog.xml#L1-L12",
+          "version": "repo-lines-v1:sha256:88d8a82e436b6f2ea25c25e21df67e5390b6aa8368d3b5c99ee408d76ec939bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YmEyYzczNDg3Y2UzNDQ5NGFkOWRhMzZiOGQ0OTc3MDdiNjY4ZWZjMDQyMjJlNjhjYjJmNGM3NDMyODAyMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZWViNmMxZGRmYTczMDI2ZTZhNGVhZmI3OGYxZDQzYmZmMmE5NzhkMmI3YjM2ZTJiNzU1YTM4ZDEwYzUxNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxMmM0ODdjNWMyMTc2ZDFiOGZlZWY4MGYwZmU5MmE0YmNkZTY0MTYwOGQ1NTdlODY3NDU4NzlhNWNiODAwNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abc36f3872f049df84ef090f584db5e8",
+      "statement": "The GitHub Actions workflow runs on pushes to master, pull requests and manual dispatch with JDK 17, executes unit tests and assembles the debug APK, and uploads the debug APK and test reports as artifacts without signing or publishing a release.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build.yml#L1-L56",
+          "version": "repo-lines-v1:sha256:23e475938a249b6c828c211d38e89cfe34c2b3987f69175a74d901de3d375c3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MjM0YzRmNjlhNmIxM2MwYjI4YzkwYzZmM2E0YTc5YjZhMDU1YjFkZGRkYzZjOTVjNzk5ZmQ5NjcxM2U1Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlODY3N2Y4MzM2ZjY4YTk0ZjhmMjg1NDIwM2NiOTIwMDQ4OGYzMTNlOTEwYTk2ODI1NmUwM2MyNjY2ZGU2YTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3628580d4825499883ad3afa3cf93f0e",
+      "statement": "The root build pins Kotlin, coroutines and Android Gradle Plugin versions and adds JitPack, Sonatype snapshots and the Ghostscript Maven repository, the last being the only source for the PDF renderer.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L3-L28",
+          "version": "repo-lines-v1:sha256:34e4883fda288a1d612f851967a6ae2f52654324bf408a50a4d1433b2203d2a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NTNhODg4ZTU2ZmIzMjQxMjFiMTk2ZDkxM2M1YTM0NTUxNTM4NTIxYmExNmFjNGEyNDkyNzg3MjVjZDE5N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjODZhY2NjMzAzN2ZiZDY4OWY4ZmQzN2NkZjcxOTI2ODY5MWE5OGM3MjUxZTQ5ODIzZWQ2ZGMzYjdmMGYxMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZmYwMzgxZGFhOWVkOTFmZGU5NDc1OWJkODg4MTZmYjQxMjBiNDk5NWI3MDE1ZGZkNzM3YmQwYTZhN2FmMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YTc3MmI1MWNkM2MwN2RlOTVmZDg5N2MxZjZjZTZjNjMxYjAyMGMzNjBjYTc1OTFiZmRlM2FhZmUyZjZmNjcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-27T17:53:03.066Z"
+  }
+}

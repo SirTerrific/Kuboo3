@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:be8c664e790c7689fea886a8d8b18071537ff0ac0e1d78992b1f71146bc45fb6",
+  "claims": [
+    {
+      "id": "claim_30a379ed14c742aba8c5a20592c3b75c",
+      "statement": "The :app module depends on the three library modules epublibdroid-kotlin, kuboo_local and kuboo_remote, which live under libs/ and are declared in settings.gradle.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle#L176-L178",
+          "version": "repo-lines-v1:sha256:17954425eb9dd971db57d5b96a12497c04501b0f927f08005e41a47ffea182be:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJkY2E2MDQwZTEwYWJjNGVhMDIwZWJmMGZmNTA0N2M5ZmNhMDgzMzM3OGE5MmRkNGQ4MmM3OTkxZmY3YjRiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM5ZWU2Mjk5M2ExM2ZkMTFlMDBhZTg4MzQ3OTdjNjg1NjYyM2I5YTA4MTZjZGRiMjMzZjkyMGZhZjU5MDdiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTRiY2JiYmQyYTBkNDQzNTM1MDQxNmFmYjg2YmM0MWFjMTVjMmZjMGQyYjBiYzEzZjFiMmEyOTM1ZDZhY2JhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA0Zjg5ZmMwZWM5OGM5ODI0MTgzZTc5NWQzZWRkMTllOTMwZjdiYzQ3MWY5MDEyYWEzZDUwM2JlMmY4OTc0YiJ9"
+        },
+        {
+          "resource": "repo://settings.gradle#L1-L4",
+          "version": "repo-lines-v1:sha256:f2a69efac181f81a15900fb9988003ccf66ff8540077b8fccb86eaf53858ab69:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNlOWFkN2IzNmI4NGY5MDQyZDdjYzVjMzYxOGExNzljOWMzYTQ5NjE3NWNlODg3OTE4NzhjMDJlZDcyZjZiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA5MDVhZmYwNTM0NWRlMDRmODAwMTgwMzA5MmRkZDk5YTYwMzNjNWFjOGE1MzQyZmE5ZDUwMGFlMTNmYzRjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b19dc8d002d4f41b2bc300d21e198aa",
+      "statement": "Task_LocalFileParser selects a local archive parser from the file extension (zip/cbz, rar/cbr, cbt, 7z/cb7) and only logs an error, leaving the parser unset, for unsupported types; parse exceptions are caught and logged.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_local/src/main/java/com/sethchhim/kuboo_local/task/Task_LocalFileParser.kt#L9-L38",
+          "version": "repo-lines-v1:sha256:3ad32dc63c2b991e8c190c4f81df7c8cc87c65a21f0b1cdf93c0b266a317cbb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNWE4MzBlMDlhOTY1YThkZmVlZTA1NzJhY2MxYjEyY2RhMTM4NTYzOTlmMmM0NjFmYWU2NjY3YjQyMjUyNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MDcwNGNlZTA4ZmYyZWUxMzc2NzM1YjQzOWJhM2JhZDJhNTIzZGE4NDZmOTY5ZWZlMTljYWQyZTQ2NWZlZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68b87879af434ddaa96606fc48902341",
+      "statement": "KubooLocal keeps one current Parser, created through initParser and reset and destroyed by cleanupParser, and exposes page streams as LiveData.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_local/src/main/java/com/sethchhim/kuboo_local/KubooLocal.kt#L10-L29",
+          "version": "repo-lines-v1:sha256:986aade74afaff3cba223e8257e78a545b5b574eb502bf1936b518f7e98445ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZTA3OThkNjFhY2NhMjIzOGFlMDMxMzRiZDNiZGJlYzNkM2E2NWVkZjUxNzRlOTM3YjFkYWIxNTFjZTVkNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYWVmYmI0ZmQzOTM3Y2RjNDlhNmJiN2E2MDAxZjZlNjI4MDJjMDRhNTkwMTBiYjkwYTNmNzI4OTMzZjk3NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MDdjODlmMDdmZDhiNTQxYzQyNzQwMWVkMGVjODFmNGY3ZjU1OTA2N2JmNDQxN2YxODI5MGEyNTg5NDVlYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNThiM2YzMTRlYjE4MGE1MzIzZGQ0NDRmNDQ3MDY5OTg0MDBmYTMzYzIwYzFmNzRjOGFiMjUxNzE2YzIzYTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57606db0df6642fb873176f9913e8db5",
+      "statement": "A single @AppScope Dagger component built from AppModule and InjectorsModule provides the shared repositories, services, KubooRemote and KubooLocal, and exposes explicit inject methods for adapters, Glide fetchers, services and workers.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/di/AppComponent.kt#L33-L72",
+          "version": "repo-lines-v1:sha256:1ec30cc368323ceedd65b18358dd97af02695b99b7fc38f8afe849ae975eddb4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYzY2OWJhMWFlOGM0NTY3YjRkNDI5MmJlMTE3MGJiNmMzNWYzNjkwODE1ZjM0ZDlhYTI4OTk3NTE2NjhlYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4ZGI4MGM0MzQ2MTlhNmIzMDY5ZTZmNGZkNjA4NzU1ZWE0YWU5NWMwZDY4YzM1MjM5NDVmYzRiNzM4Yzc0YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MWMwMTJjZjllNzFkODI3ODI4MjFkMjI0Nzk5YzMyMDQzNzZjOTU5MWU5MDM1NDI2M2QyZWE1MWRjMzg5ZjgifQ"
+        },
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/di/AppModule.kt#L59-L131",
+          "version": "repo-lines-v1:sha256:21031860b7ed5a9c50ad51e68c5b3fe26ce28bbbe042df37d5079dc4c5be94bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiY2NkM2UxYmVhOTBkZTk1N2NhMjFiMmY4M2I1OWMxZjNhZjUwNGQwMjk4Y2I2N2NiMTQ4NzdhOTU4ZTM4YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZGY2ZDI0ZmFlMDk4YmYzMGI5ZTIyYmYzYTRiODY3N2RiZDE0NmVlOTljM2E1NTlkNmM4NmMzZWI4Nzg0OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2ZjRmMTc1NzgyMmFkMzgzMDU3NmYwMTQyM2JmZTQzZWY1OWUxMjhjMWE5NDYyZTI1ZGU0ZGY1ODJhNTA0OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2ZjRmMTc1NzgyMmFkMzgzMDU3NmYwMTQyM2JmZTQzZWY1OWUxMjhjMWE5NDYyZTI1ZGU0ZGY1ODJhNTA0OTAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-27T17:53:03.066Z"
+  }
+}

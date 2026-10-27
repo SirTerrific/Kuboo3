@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a0ab0a81142eeeae89a7d93eb570dbc20bcdbf8b5ea131d077d88fd2ca029486",
+  "claims": [
+    {
+      "id": "claim_1bd5fee78cc34d10b8723e1ec3a62458",
+      "statement": "Every request carries an HTTP Basic Authorization header built from the saved username and password.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/util/Authentication.kt#L6-L12",
+          "version": "repo-lines-v1:sha256:2d8d261d3c1a9c26fdeeff8590b077d25ed74d7f3107447a9c5503eec3d4175d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI0ZGE2NWI2ODljN2Y1ZDI0YmYyODM2MDFlZGQzNmU2NzBiNzE3NjU3OGM5YzdlZjhlNTE2OTEyZDM4ZWE5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDEwYjM2YWE3NGE1OWJjZjRhODgxODU4MzdmNjU4YWZhZjM2NDZlZmYyYmIxNmMzOTI4ZDBlOTMzNWU5NDVkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzkyYTZhZjM0YWYwMzE1MmE2MTcxNzc4MjYxZTY4NWM4YjU1ZWMwNWQ1MGM3MmI3Yzg3NjBhMWZkNzFjMGQyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_77f1cae9613345c289633e6d3bf9b47a",
+      "statement": "For /pagereader/ requests the UbooquitySessionInterceptor obtains a UbooquitySession cookie by loading the library root login form, reading serversalt and servertime, and posting login, servertime and hmac_sha256(hmac_sha256(password, salt), time), using credentials decoded from the request's own Basic header; if the form has no salt or time it does nothing.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/client/UbooquitySessionInterceptor.kt#L125-L139",
+          "version": "repo-lines-v1:sha256:e05f4f0e91ffef115f342dbf68eafa4f73e4f60ba320fb4aa5693c5b16e30535:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYzVkOGVjN2Q1M2E5MTkzMzI1NjYzZGMwZTdjYmZiZDgzZTg3ZGY3N2UxYzk2NmI2NjU3ZmU2NTc4NDBlMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/client/UbooquitySessionInterceptor.kt#L34-L96",
+          "version": "repo-lines-v1:sha256:4531408b9ea10b537688109cb2900b9a6e1a481366d6d26e1af1b3b9faa7a891:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMmMxOTBjYmMzYzVmNjQ4ODBlOTNiYTc0Mzg3NWY3NWQxOTAyNWY3ZTc2MGEwYjZjYjhiOTI2M2FmZDJhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMjJjMjQ2MWVkZWNmNWExYmYxZTcyN2M4MTliN2NmMmMxZWRlNGExNGVhMzA0MmVlMDI4NDAwY2RjNWE2NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwYWZlMmI5MjZmMDBiNDM1ODI5OWJjOTEzNmNmMjk4M2Y2ZDZhNTZhZjFiNThhNjM4ZDczN2I3MjA3ZjEwZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bd2de521b574e7abdc8912a5dd5b7cb",
+      "statement": "The interceptor detects a forgotten session by the 200-status error image recognised by PNG content type and exact byte size, then drops the stale cookie and signs in once more under a lock that skips the sign-in if another request already renewed the session.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/client/UbooquitySessionInterceptor.kt#L37-L68",
+          "version": "repo-lines-v1:sha256:d962488c83c847269b235fd5ea78d9ad43852bf5eef1b79cc876735bf8728dfb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwY2U5ZWI3Zjg1YWIxYWJmOTgwNTVmZWViNDNmNWU4MGEwYjVlZWJjYTg3Y2ZjZWE1MGM2MDNkNzlkNDVmZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYzQ0NjViNTBiMzM4ODE5NWJlYmZhMTM2NDliNTQ1YTMyYmI1OGU1N2Q0ZGQyNGQ1ZGI1NjAwYWQ2YWVjNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0NTcwN2EzNjVjNmU2YTVjNmRjMWNhZjgxMWUyYWIxNTI4OGE0ODlhMDY4MjY1ZDJmY2E4Mjc3OTViMDBjNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5MmM4ZDM1Nzc2ZDRkMzkwZTA1OTkyMmUyZmVjMWMwZTI4MDBjODM4MTJmY2UyZjkyY2MzMjk1ZWUzZjczNDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4e3dcce746549a5897e1956e5b27e46",
+      "statement": "HostCookieJar stores cookies in a concurrent map keyed by host and port, merges new cookies by name, ignores expired cookies on load, and can forget a named cookie.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/client/OkHttpClientFactory.kt#L119-L147",
+          "version": "repo-lines-v1:sha256:c70cb4a1adc4f554084da34e77b4d147380032a5c1831ebdea2caa87b7f14d7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYzVkOGVjN2Q1M2E5MTkzMzI1NjYzZGMwZTdjYmZiZDgzZTg3ZGY3N2UxYzk2NmI2NjU3ZmU2NTc4NDBlMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed0ec77f37a046c7ba93dde176d1e55f",
+      "statement": "Task_Authenticate performs the same salt-and-time login on demand and reports success as a LiveData<Boolean>; the bookmark write task uses it to sign in and retry once after a 401.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/task/Task_Authenticate.kt#L16-L86",
+          "version": "repo-lines-v1:sha256:870e606920817969722aba2498fbacb4bd01721527678c9439fa52b375e84659:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNWVlYTc4MWI1ZTY4YzZiZDdjOWQyMTMyMjRmMGIzYzNlNjM5NzkzOTIwNzU4OGM4ODVlNWViYzBlOTMzNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMmM1OTkwNjYwMjBiMjhiZTZhNzY3NDNhYTJhZGFjMjNlZmE2OWVjNzExOGJiMjVjZTRjZmE1YzQ1OWQwNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwZGIxZWViYTA0YzViODE4NDJkMWEzNTllY2JhNmJhNzU5ZDEyY2UwM2NiOGRhYWIyYjQ1MmIwYjcyZmJkZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmYzVkOGVjN2Q1M2E5MTkzMzI1NjYzZGMwZTdjYmZiZDgzZTg3ZGY3N2UxYzk2NmI2NjU3ZmU2NTc4NDBlMGQifQ"
+        },
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/task/Task_RemoteUserApiPut.kt#L26-L49",
+          "version": "repo-lines-v1:sha256:4a7096498cb0d1799e552170bb1ba7104f4dedc2d3e88377aa8db60a6f3feb18:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYjRkYTNkOWI5NTIwYmZkODIxMmE3Njk2YjU3YjJlM2NhYTBmZjYwMzllNTVjNzJjMThlMzVhZDFlMTVlNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlNmMyMzVmMGIzYzE1NzM1ZjQ0NGQ0YWQ3NzUwNDk3NTVkOWZhMzAzNzM5YTgxODgyNGMwNzM3YTUxM2FhNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkYzI3YzdhNWY3MDhjYTBlMmUyNjg0NGVhMDljMTczYTMwN2ExMjdkNjlkMWI5MTAzZmM4ZWY5MTZlMjcyMTIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-27T17:53:03.066Z"
+  }
+}

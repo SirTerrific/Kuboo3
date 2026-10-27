@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:128b93aed239802139552c28dc262f2c97057a13a7d822941c72a9bcaaf0112b",
+  "claims": [
+    {
+      "id": "claim_86f4e61da2584f9196e2bd2da49e7022",
+      "statement": "Kuboo3 is an Android app that requires an Ubooquity server with OPDS enabled, supports Ubooquity 3 and 2 through server addresses of the form /opds/, /opds-comics/ or /opds-books/, and requires Android 7.0 or later.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L36",
+          "version": "repo-lines-v1:sha256:d685ff0e357151005ae4b31f67d33cd84fb6438501d280469681667cdaf79c29:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MGE0MTE3OTkzZmNhMDhkM2Q4YTExZTJjN2RlMDAxNDVkMjllOTIwMDMwMTYzOGI0ZGU2MjAxODc4Yjc5YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMjhjMmU0ZjhkMWI3NjkyZmFmYmQxYzBhOTVlMjI4NDkwZmVjYzVlYWIwNTJmMzgwOTQ2YTY4OTU1Zjk4ZGMifQ"
+        },
+        {
+          "resource": "repo://app/build.gradle#L26-L28",
+          "version": "repo-lines-v1:sha256:a089dd886fa9412c0c8846e85a61efabda522bf3adf4917361de58911a6d75c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGViZTRjYzE5OTRhMmQ0NzkwNDVhNjNlZTNjM2I1MjI5OThjMDgzOThkNWUyMjUyMjMzNTllYTBjY2IwNTU5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNjMzY5NTJmYjc2NWJmZGVjYzI4MWUzMjljMzg1NzI0MjVjOWFlNmI5MGNlYzM3MzRjMmNjODc4ZGQxZmViMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ4MzBhZmMwMmJmZmMxYjdhNGJkMmQ3YTExMTZlNjYzZjBlOGJkZmM0ZDhlN2U4MDMyOWM1N2Y0NmM3MTc2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdiNmE1YzNmN2Y3NWY4MmM1N2VjYjUyZGU4OWRjMDA3ZDQ4Y2Y2MmUzODE1YWJlNmYxNTQxNGQ2ZWIxYzhlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_21148e2c0b374718b0b222fa2aa87dd7",
+      "statement": "The repository is a Gradle build of the app module plus three library modules (epublibdroid-kotlin, kuboo_local, kuboo_remote) located under libs/.",
+      "evidence": [
+        {
+          "resource": "repo://settings.gradle#L1-L4",
+          "version": "repo-lines-v1:sha256:f2a69efac181f81a15900fb9988003ccf66ff8540077b8fccb86eaf53858ab69:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNlOWFkN2IzNmI4NGY5MDQyZDdjYzVjMzYxOGExNzljOWMzYTQ5NjE3NWNlODg3OTE4NzhjMDJlZDcyZjZiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA5MDVhZmYwNTM0NWRlMDRmODAwMTgwMzA5MmRkZDk5YTYwMzNjNWFjOGE1MzQyZmE5ZDUwMGFlMTNmYzRjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ca4500966594c81b26b33d7b4a81a3a",
+      "statement": "Release builds are signed only when keystore.properties is present; otherwise the release APK is left unsigned.",
+      "evidence": [
+        {
+          "resource": "repo://app/build.gradle#L38-L66",
+          "version": "repo-lines-v1:sha256:9f2331a5ec65c1d297581397629cba6eb5b9601f57d055bd0984395e1455b92f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YjYxOGE4MDc0YjEyMDNmYmFiMGUxNjk2ZGE3ZWE5YTM5ZjNlZTNkZTIwNWY2MzljMDJhYTI4NjkwN2M2OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTUxZDJmNWFjZmE3ZDIyMGRkZTI1MjhjNzE5OWQ3YTg4YzJmNTlmNTBiOWNhYWVlNGI1ODdlNzI0M2ZlYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MWM2YjQwODYxOTE3ODg5YzdlYTM0ZDdkMzVjYjlhMzlkOTJlMjQwZjI5ODU2NDE1ZTliYzU1MDk3NTI0ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYzJkNTEwNmM4NWM1MGFhNzZhNjY5OThiODdkM2RhNjgxNDVjNzc3YTQ5YjJiOTlmMmNkZjU2MjRmNzhhNzcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-27T17:53:03.066Z"
+  }
+}

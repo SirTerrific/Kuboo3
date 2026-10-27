@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:62392c734cf5544178764c223c5b46c8a3151f64df5efa7222d173c8b5f75714",
+  "claims": [
+    {
+      "id": "claim_3173a452b9364b5ca0666b2336883ad0",
+      "statement": "SplashActivity runs its preload tasks (timber init, debug servers, favorites) and starts MainActivity only after all of them have reported completion, forwarding the download-fragment and remote-browser request extras.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/splash/SplashActivity.kt#L23-L53",
+          "version": "repo-lines-v1:sha256:e63ce00f0fe7ae9e061b93b15049d6c3c3e0b33720439db85c669370f377b8db:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MjgyODNiODU3ZTc0NzhlNTExNDZhZDY5NTNkMzAyMjY1NzY0ODVkODg4MjAyZDUyZmRmNzY4MmNhMzQwM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiMzBiNWU3MzY3YjIyZDM5ZDVmZGYyOTU5YjNiMWM3Y2MzMTIxOWZjNzllNGRjNTFlNjM0NjNmZDU0M2MwOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MWMwMTJjZjllNzFkODI3ODI4MjFkMjI0Nzk5YzMyMDQzNzZjOTU5MWU5MDM1NDI2M2QyZWE1MWRjMzg5ZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_53b4d2f987974881ab3bebe3616aaf51",
+      "statement": "MainActivity gates the Home and Browse tabs behind a server ping: it cancels pending pings, pings the active server, shows the fragment only on success, and shows the disconnected state on failure only if that tab is still selected.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/main/MainActivity.kt#L138-L163",
+          "version": "repo-lines-v1:sha256:7eddd5a0da147e59db8a945fb1e1c0bd4c1ea961e0a595d9216ca6422e1b6678:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NzQ1NzhjNmU5NzVlYWIxYjRjNzI2MjBhMDY1MGVjZDNmMTA1Zjg3Yjc2NDUxNWQyZjY0ODRmNzNhNWY4MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhOTM5ZmI0ZmNkOWMwZmYyYmNiMDY5NzJjZGI4NTgyMjRjZDYyYzUwYTY4NGRjNzNhMzUwM2VkMGUzNDg3MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1YzYyYjFjMGZjODg5MzFjYTJiODkxN2M5YzEyYzdkMzBmODc2NDk5NTc0ZjBhNmQzMGFmYTRkNGVhODYxZDkifQ"
+        },
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/main/MainActivityImpl1_Content.kt#L24-L42",
+          "version": "repo-lines-v1:sha256:4d842587a76e77237b6d570b1f4e90f44b964cd1f2bb888f04fc394d0deede7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzYTM3YzJiNTUzOTZmOTc4ZWQ4OTUwMjMwYWQ3Nzc3NTc1YzRhOWYyZGU5ZjI1NzBhNjVkZTZkMWIyZDcxYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYjYxOTU5OWQzYjQ2OTAyNDZjNTU2Yjc3ZDdhNDY3ODBmMjBkYzRkYWUxYTM1MDA4Mzg4YTA1OWE0N2U0YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NTRlYmJmZDhlZmVhNGQ0OWVjNWM3YTM4Yjg3MTYwNWNlNGYzMGM5NTY3NmQ2ZTU5MTBmYzQ4ZjUwMzQ1MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwNjk5NTc2YWMxYTllYjllZDExNGIwMWE3N2Q4NThjYTZlZmM5MDU0ODc0Njc0ODg1NDg0ODQ3YWQ5NWZmYzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9ddcf4890af4c07ac66a461be8a9f39",
+      "statement": "When the active login changes, MainActivity clears the browse path, then shows a no-server disconnected state if no servers are saved, opens the login browser if servers exist but the active login is invalid, and starts periodic tracking for a valid login.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/main/MainActivityImpl1_Content.kt#L16-L59",
+          "version": "repo-lines-v1:sha256:93fa85f0153d9df9271676a04d71edd2b7f9bdab58731d46bdd5faa924ed3df4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZDUyZDlhZDMyN2IwZThkYzAzZTc5MDAyMmRlZDVjYzc4NjQwM2JjMDcyNzc1YjZlZjZmNjJjZDgxY2MxOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0YjM2MWU4M2VmMzgxYWI5ODQwOGFhMWZmMDcwMTU4NmRiOGNhODQ0YmFlYTkxYzQ3MDNlMTEzNDhmMTIxZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNThiM2YzMTRlYjE4MGE1MzIzZGQ0NDRmNDQ3MDY5OTg0MDBmYTMzYzIwYzFmNzRjOGFiMjUxNzE2YzIzYTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb1dfa834123494f944f6573dedc4985",
+      "statement": "MainActivity overrides back handling completely without calling super: secondary browsers and settings sub-screens return to their parent screen or Home, and on a root tab Home exits the app while other tabs return to Home.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/main/MainActivity.kt#L80-L99",
+          "version": "repo-lines-v1:sha256:7ed8488797fec11b4db599382f39aff7cd58cb8500e5b9d012595040a6586a06:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiOWI5ZWEwNjI5MTQyMTA2N2Y3ZWM3ZGNkYjJlYTQzY2I1NTdkNWVhNjA3NWU0ZWRjMzgwMmJhMTY3ZDJlM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkYzE4NzI1M2FjMGZhM2QwODRjMWU2NTljNjZiNTMzYWU0ZDhhNmEyOGY2OTI0YjNlMzM1OWUwNzhkMTY0YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzOGEyZjEwMzU0Nzg0MzYzMmJmOWIxNDM5NzhjMWFiYzcwODJmMTBkOWM3Mjk1NjBjYmI2ODY1OGI1ZGRmMzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87eeaa4119c44832a30e7fded6740e7f",
+      "statement": "LoginRepository sets the active login by stamping its access time, adding it to the saved list if unknown, and persisting the server list; saved logins are sorted by most recent access.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/data/repository/LoginRepository.kt#L34-L75",
+          "version": "repo-lines-v1:sha256:2613ab12e6314a5eb65d24d0b5750c635e3333ca2b3b34259853a6caa7442fbc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2M2FlNjM4OTdjMTc5NjVlNDE1NmE3MWI4ZmQ4ZTFlNWI1ZWVkMjYzZjM5MTJmZmMzYzRmNWJmZWM0NmU5YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNTFiZmFiY2ZiNmQ4OWZkOWY0ZTNiN2JjNGExNzRmZDkwYzk5ODE4NmU0ZmRlMmM4ZmEzNGU2ZDVjMjkzYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NTRlYmJmZDhlZmVhNGQ0OWVjNWM3YTM4Yjg3MTYwNWNlNGYzMGM5NTY3NmQ2ZTU5MTBmYzQ4ZjUwMzQ1MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjN2E4ODhiMGY0MTJlNjAzYWI1NDdkMTI1OTQ5NDA3NDRhODIwNDMxMWE1Zjg3NDJiZTI2OTMxMzIxMWZmMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26563ca309264e79a07ac4d2755c4bd0",
+      "statement": "RemoteRepository returns a LiveData that is nulled after 50 ms instead of calling the server when network access is not allowed, so observers see a failure.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/data/repository/RemoteRepository.kt#L144-L147",
+          "version": "repo-lines-v1:sha256:6fd6f8683485072ee2566e6d896d2a5720a855a60dd062308a5ee12d25a9be77:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQyZThmYWZmZTg2NjcwMDA5MjBkMzdlYmM1Zjg5NmU0N2VlMTk2NGQ1YTUxZTQ5ZWJkMjc2ZDQwZTBjYjFmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQxOWE2ZGNjMDRlMjEzYTNjN2E3N2E0NTZiMDFlNzZkMWVmNzhjZDAwYmJlYzFkOGY4MTQ1OGZlOTNlZGM1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQzNDE4MDUxNThkMGQwODBhZGZkMGU1MDhlODFiYzhlMWEzYjIwN2Q2OGMwODM0N2Q5MzFlZDI3YTI2OTFhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Y1OGIzZjMxNGViMTgwYTUzMjNkZDQ0NGY0NDcwNjk5ODQwMGZhMzNjMjBjMWY3NGM4YWIyNTE3MTZjMjNhOSJ9"
+        },
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/data/repository/RemoteRepository.kt#L16-L37",
+          "version": "repo-lines-v1:sha256:f9b926530402ed915f0f0eec957d82ef5458862daced4df7657a34cb3cfb4dc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MTkwYzRjMGY0ZTc1ZGYyMzBiMGUxZGYyN2IyMGRiZDM2NWIzNzZhODhmMTQ3YmJjYjQ0ZjlkNDQwYmQ2MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMWY4ZjA2YTJmODM1NmRhMDcwNzI0YzY1ZDQxMTEyYjZiOTY2YWQyNjgxY2ZjNjFjOTkxNDdmY2UwOWM1N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzOTIwNTM2NDQ5YjBiY2Q4MmViZDJkZTE3NTI5NjA0YzY3MGVhZGU0YzViMDc0Y2RjMzhiYTZlYjFlYTcxYTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e6bdd578af849fc8f2a997fbaa670eb",
+      "statement": "The latest-books feed link is discovered from the server root feed (first link containing latest=true) with a fallback to a legacy path, because Ubooquity 3 answers unknown OPDS paths with its root feed instead of an error.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/data/repository/RemoteRepository.kt#L53-L76",
+          "version": "repo-lines-v1:sha256:58d23ad8a3f38be7cca3e350544256df5709b622f3431f9e6002335f1baf249a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMmQ4ZjQ5ZTBkNDZkMGIxOGE1MjliNTY4Zjk4M2ViMWQxNjA3YmY3YzY4ZmEwM2EwNDM3YTA3NGM4MTA5ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0OWVmMzIzN2ZjODc3NDkyY2RkOGNhMzFiMGEyMjVlZGJiZTBhYjZjM2VjMjBlNTE4NzBlZTVlMWQzYjhmZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZDU5NmYxZDIwNWViOTFmMzllODk3OTljODNlYzM4OTBjOGI4NDEyYmNkZjhhMjRkOGZjMGRkNzY4YzJmNmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed6453da999d4f428778d0653faa86ac",
+      "statement": "BrowserRepository identifies breadcrumb levels by stack position rather than book id, since Ubooquity 3 navigation ids are non-numeric and parse to 0, which would collide as RecyclerView stable ids; adding a path mid-stack trims the forward entries first.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/data/repository/BrowserRepository.kt#L57-L82",
+          "version": "repo-lines-v1:sha256:935dd63496231bf3da867ee33258c6a70eb7a4fecfc1790491e220cf98b58d3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMmQ4ZjQ5ZTBkNDZkMGIxOGE1MjliNTY4Zjk4M2ViMWQxNjA3YmY3YzY4ZmEwM2EwNDM3YTA3NGM4MTA5ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNDJhODg3YjliNDMwNTFmYzE4ZWU1YWY1MGVhOGI0ODM0MjY3NjBiMmVjMmFkNTQ1ZTI3MjgyMWJkMTc0MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0YWUxNGIyMzUzM2NjNzIxYzJiOGMyOTczMTE4NDE4ODg0ZjY5ZDdhMmQ0YWY3NDk1Y2U5NDgyMzllY2NhZWEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-27T17:53:03.066Z"
+  }
+}

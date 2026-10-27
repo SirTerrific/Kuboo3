@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:210690d55b9ebe8d5859dcd763934493c90ba79908d0d8047b97dfbbe4be0fc2",
+  "claims": [
+    {
+      "id": "claim_187f60ffd92e4bc785973207dc426c9f",
+      "statement": "Before a remote book opens, startPreload starts the reader directly for downloaded books, preloads page images for comics and falls back to fetching the whole file into the cache when image preloading fails, and fetches the file into the cache for epubs; a null result shows a failure toast.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/base/BaseActivityImpl2_Read.kt#L255-L291",
+          "version": "repo-lines-v1:sha256:0a2ae2365448776890295e6e15b80798e359dc5c6a321d654ed2ec05e5dd2a19:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyOWYzODUzMjI3MGE2M2Q1ZGMzZDgzMGJhZDZkZjdiZjNjM2RmMDFkMDAxZTlkMjdjYjZjOWY5YmQ0ZmZmMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NWEyZTM5OTljYWM2Y2UxODU0ZTA4ZmVkMjQ5MTYxN2NlYjdhOGUyMTQxYjczOWI3ZTdhNDIxNDU2ZTFjODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyOGJhNTQxZmVhOTljODg4ZGRiZDlmMzI5YjMwZDk5MGQ5NWFhMWMyYTM3MTQ3ODNkMzczNDc1ZGVkYTRjZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyZGE4NWY2NWJlZjdiOTFlODc0MTQ1YTA2YTQ5YmI4NGNlMWQwMmQ0MGJlNTE5Mjg3YjUwOTM5MGI3NTZiNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_791341b9959042948e2a4133954ebde9",
+      "statement": "Reading position is stored per format: comics and PDFs as a page index and epubs as a \"chapter#progress\" string, with a bookmark lacking '#' parsed as chapter 0 and progress 0.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/reader/base/ReaderBaseActivityImpl5_Bookmark.kt#L11-L40",
+          "version": "repo-lines-v1:sha256:44f6e4529c3b0a1690f987f5109f0a41f45161661687c1f5628ffc32d752481b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMzhlMmE4ZmFiYjhlMWI4Y2EwYTI4ZGJiMGE4YTdiYzdmNDhiOGQxN2MzZDY5YmNjY2M3ODAzM2Y0ODQ4ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MGI4Y2M1YzZiYTBlZDIyNjFkZTQyMGUwNTliMzIxY2U0MTBiMmM4OTkyZjlhOWM1YzY4N2Y3MzJhOWEzMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwZGNkMTIyNzk4ZTcyZWE4NWMyOGM0N2IzZGYwZTkxZTZjZDJkODJjMmVmMmYwMjNjMTM4N2NmNjVkY2E5NmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e9019b820024305b1a059e8eafcf8ad",
+      "statement": "Saving a bookmark updates the local download row when the book is a saved download, and otherwise adds the book to Recents and pushes the position to the server through the remote user API.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/reader/base/ReaderBaseActivityImpl5_Bookmark.kt#L42-L49",
+          "version": "repo-lines-v1:sha256:b5d1362c03d13b01560d0b1fe94f6308648c29648c52a39e76a48800c7f20ef8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRjNGM4ZGE0NWUwY2I0N2I1YTM1YjAxODA1NTI5NDlkYzE2MTM1ZTUxNDVhN2ZmNDg2ZGE5NDFlZmU1YmYyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODI1MWJmYWJjZmI2ZDg5ZmQ5ZjRlM2I3YmM0YTE3NGZkOTBjOTk4MTg2ZTRmZGUyYzhmYTM0ZTZkNWMyOTNhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzc1NGViYmZkOGVmZWE0ZDQ5ZWM1YzdhMzhiODcxNjA1Y2U0ZjMwYzk1Njc2ZDZlNTkxMGZjNDhmNTAzNDUxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU0M2Y5YjY4NjcwYjQwZTFhNWFiZDdiMDZiODMzYzlmODlmODMwM2ZjMzEwOTU4NjIzOGQ2YTViYmNiMDllZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_11d113f2a3c042debc7bb636ce0ea92f",
+      "statement": "The epub reader activity restores appearance settings and the saved chapter and progress when opening, saves the midpoint of the visible range on each page change, routes in-book links to the chapter and other links to a browser intent, and finishes with a toast if the cached file is missing.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/reader/book/ReaderEpubActivityImpl3_Content.kt#L23-L58",
+          "version": "repo-lines-v1:sha256:d5c0ed4e1ae5fde4b3c1cef4046ee1d29c35cc4b00f1059e827c16474f7c78f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZTMxYjJjZGIxMGM3MWI5NGMwOWE1OTA5ZjhhMmIzZmJmYTVmNTVmYzYxYWRlYmMwMGQzZmQ5OGViMjJjOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyYWM3MGZjYjBhMTk2MjQxOWVlNTdmZmY3NTQ1ODI5ZjdhY2IzMTNiZjIzMGM4ZDI1NmU1YmMwODY1NWU3YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlYTQzMmVlOThkOTBmNjM2ZjAxNDViZmI0YzY1MmI1NTJlMGJlN2Y1NDRmZjMwN2IzOGZjYjIzMWYyMWM2ZDQifQ"
+        },
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/reader/book/ReaderEpubActivityImpl3_Content.kt#L79-L101",
+          "version": "repo-lines-v1:sha256:7bfbc6bc3231f298dfa477fd2aa76fc831f9f2576bfb7f4079c72558440fbfad:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlOGY3NTAwZDQxMGI0YWY2Zjg1MWRjNDdjMjViODNiNmU2NzllMWU4MmI5NDgxYmZjNGRjZDkyZDhjODJiZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwOGEzNWI1Nzk0MDIzMWVjN2JjNjdiYmQ5MmU0MzBiOTQ2ZDIzNjRlNTY2ZGFhODk3NmEzZmY3MWE3OTRmN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MzNkOTJiYzhiOTJlMzEzYTk0MjE3OGMyZGUwNmZlNDg0NDZmNjRjZmI1ZTIyYjI0YzNjMTI4MDdjYmM4MDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37ee5abb21774da9b7b2e0200b7ffa93",
+      "statement": "The epub library resolves each resource path to its canonical location and rejects any path that does not stay strictly inside the extraction directory, preventing path traversal out of the cache folder.",
+      "evidence": [
+        {
+          "resource": "repo://libs/epublibdroid-kotlin/src/main/java/com/sethchhim/epublibdroid_kotlin/EpubReaderViewImpl1_Content.kt#L639-L648",
+          "version": "repo-lines-v1:sha256:ccd3b4688390988fff7e581968892de121b550098b05a8228f238fd250185f38:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxY2ViNzRiYzA1Nzg0ZmI3ZDI4ZjU1NzU2NWQyNGU3N2Q4ZDBkMDBiZWZhNDZlNWQ0YTk5YzA1ZTEwMzhhYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_62ae0597ca8e4244a51bc672d0776b2c",
+      "statement": "At the end of an epub the reader offers the next book unless the book is banned from recents or is last in its series.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/ui/reader/book/ReaderEpubActivityImpl3_Content.kt#L62-L69",
+          "version": "repo-lines-v1:sha256:92f1ce6adb1df32689fac4945e70b6b6feebb34c2cb49a967be9de31278fd7d5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI0NjU2MzAxYWUyYzJmNWU1NmEwNjdmYjY4YzBlYTE3NGQ2Zjg5ZDBhM2MwMDQzOTNhNDljM2IzZWY0NjE5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVhNDMyZWU5OGQ5MGY2MzZmMDE0NWJmYjRjNjUyYjU1MmUwYmU3ZjU0NGZmMzA3YjM4ZmNiMjMxZjIxYzZkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkyZDhjZWY3MjljZjhmNjE1Mjc1Nzk4NWViMjRlNWUxZDIyZTcxNjA3ZWRkY2IwNTA4ODJkMjExYzU3NTM0MCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-27T17:53:03.066Z"
+  }
+}

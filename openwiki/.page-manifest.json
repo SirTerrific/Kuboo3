@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/browsing-and-ui-flow.md": {
+      "pageVersion": "sha256:62392c734cf5544178764c223c5b46c8a3151f64df5efa7222d173c8b5f75714",
+      "completedBy": "claude-code",
+      "completedRunId": "12291b26-f40e-42f4-8ec7-c46c32e475d1",
+      "gitHead": "d3c6196c6eeb651826e29d6f79de575b108a8617",
+      "sourceFingerprint": "sha256:d5549ae04ec6d5d436642677511f05b0bf36635f14c6175c668462c01f15e0fc"
+    },
+    "/openwiki/architecture/modules-and-app-structure.md": {
+      "pageVersion": "sha256:be8c664e790c7689fea886a8d8b18071537ff0ac0e1d78992b1f71146bc45fb6",
+      "completedBy": "claude-code",
+      "completedRunId": "12291b26-f40e-42f4-8ec7-c46c32e475d1",
+      "gitHead": "d3c6196c6eeb651826e29d6f79de575b108a8617",
+      "sourceFingerprint": "sha256:d5549ae04ec6d5d436642677511f05b0bf36635f14c6175c668462c01f15e0fc"
+    },
+    "/openwiki/downloads/download-pipeline.md": {
+      "pageVersion": "sha256:ebfe580e2722101410be73975777442e9f7afb2669da1d15a06d96b88c3edcfd",
+      "completedBy": "claude-code",
+      "completedRunId": "12291b26-f40e-42f4-8ec7-c46c32e475d1",
+      "gitHead": "d3c6196c6eeb651826e29d6f79de575b108a8617",
+      "sourceFingerprint": "sha256:d5549ae04ec6d5d436642677511f05b0bf36635f14c6175c668462c01f15e0fc"
+    },
+    "/openwiki/operations/build-signing-and-release.md": {
+      "pageVersion": "sha256:874209657d4e9f2cfeb133d32dd0bd8ffe351dbaf2a573a46d74d6b55899ee9c",
+      "completedBy": "claude-code",
+      "completedRunId": "12291b26-f40e-42f4-8ec7-c46c32e475d1",
+      "gitHead": "d3c6196c6eeb651826e29d6f79de575b108a8617",
+      "sourceFingerprint": "sha256:d5549ae04ec6d5d436642677511f05b0bf36635f14c6175c668462c01f15e0fc"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:128b93aed239802139552c28dc262f2c97057a13a7d822941c72a9bcaaf0112b",
+      "completedBy": "claude-code",
+      "completedRunId": "12291b26-f40e-42f4-8ec7-c46c32e475d1",
+      "gitHead": "d3c6196c6eeb651826e29d6f79de575b108a8617",
+      "sourceFingerprint": "sha256:d5549ae04ec6d5d436642677511f05b0bf36635f14c6175c668462c01f15e0fc"
+    },
+    "/openwiki/reading/readers.md": {
+      "pageVersion": "sha256:210690d55b9ebe8d5859dcd763934493c90ba79908d0d8047b97dfbbe4be0fc2",
+      "completedBy": "claude-code",
+      "completedRunId": "12291b26-f40e-42f4-8ec7-c46c32e475d1",
+      "gitHead": "d3c6196c6eeb651826e29d6f79de575b108a8617",
+      "sourceFingerprint": "sha256:d5549ae04ec6d5d436642677511f05b0bf36635f14c6175c668462c01f15e0fc"
+    },
+    "/openwiki/security/credential-storage.md": {
+      "pageVersion": "sha256:58863ccad38018a612fe830c63b439abe6fc6e404015a2af7b0b7d62397ab594",
+      "completedBy": "claude-code",
+      "completedRunId": "12291b26-f40e-42f4-8ec7-c46c32e475d1",
+      "gitHead": "d3c6196c6eeb651826e29d6f79de575b108a8617",
+      "sourceFingerprint": "sha256:d5549ae04ec6d5d436642677511f05b0bf36635f14c6175c668462c01f15e0fc"
+    },
+    "/openwiki/ubooquity/remote-client-and-opds.md": {
+      "pageVersion": "sha256:cdbd0b4cf1a423e1f266e5aaaf956262bfcaaf2df2fcb72b35ba6a4935dc9c27",
+      "completedBy": "claude-code",
+      "completedRunId": "12291b26-f40e-42f4-8ec7-c46c32e475d1",
+      "gitHead": "d3c6196c6eeb651826e29d6f79de575b108a8617",
+      "sourceFingerprint": "sha256:d5549ae04ec6d5d436642677511f05b0bf36635f14c6175c668462c01f15e0fc"
+    },
+    "/openwiki/ubooquity/session-and-authentication.md": {
+      "pageVersion": "sha256:a0ab0a81142eeeae89a7d93eb570dbc20bcdbf8b5ea131d077d88fd2ca029486",
+      "completedBy": "claude-code",
+      "completedRunId": "12291b26-f40e-42f4-8ec7-c46c32e475d1",
+      "gitHead": "d3c6196c6eeb651826e29d6f79de575b108a8617",
+      "sourceFingerprint": "sha256:d5549ae04ec6d5d436642677511f05b0bf36635f14c6175c668462c01f15e0fc"
+    }
+  }
+}

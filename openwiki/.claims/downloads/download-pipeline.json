@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ebfe580e2722101410be73975777442e9f7afb2669da1d15a06d96b88c3edcfd",
+  "claims": [
+    {
+      "id": "claim_944be0feb68d44bdb77a19c58e36c03b",
+      "statement": "User downloads go through a Fetch queue in FetchService that uses the shared OkHttp client, runs one download at a time (concurrency limit 1), and uses separate namespaces for release and debug builds.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/service/remote/FetchService.kt#L22-L41",
+          "version": "repo-lines-v1:sha256:94e818240d02d28be2439c1e5f4adda305c0c4aaf3ea53723374ba8d4dfd1af4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Mjg0Y2Y5MzJmMDFjMTkzNGU1NjZiOWQ2MWI2ZTZiYjM1NzIwNTI2NTA4YTA5N2VkZDgzNjcwZWU4YWQ5ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNzg2ZTEzMzQwOGFhYjU1YmMwMGIwMTc3Y2IxZjdkYjg3OTAzNmU0ODViYWY5Mjk2MTFkOGMyZDdiODRlZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMWEyOTY2NDVkNGE4OGFlYWMzZGFhM2FiNTU5YzcxMDc1NDg0YzBkYTdlZjI2ZjY0MDczODc5MGYyZTNhOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0NDBjN2UxNzdlMzk2ZjgxZGQzMjVmNDBlODkwMGZhZmUyMDA0NWI4YWNjMDZkMjNhZTJjYTQzY2Q0MWY1NzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db357f703ecf4d1c8398eb9863a8a36c",
+      "statement": "Each Fetch request carries the basic-auth header, is enqueued with DO_NOT_ENQUEUE_IF_EXISTING, and any existing request for the same URL with a different file name is deleted before enqueueing.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/service/remote/FetchService.kt#L56-L85",
+          "version": "repo-lines-v1:sha256:c94cbcb47fcb909a632a4ea9822c9b45e70de54b2e469415762f4f3ab72151d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNGE4YmIwZWE5MWEzMjY5YmIwNWRhZDgwZjY0MmRkODVhNzVjZmYyNTllNjllNDdlNjU0N2FkMmQxMTQyMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NjE4ZmY4ZDcxOWQxMjU5M2NiNzA1YmNkOGFjY2NiOWNmOTU2M2U2YjI4OWRmYTBjMmM1ZDQzMTEyNTU4ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2ZDhkZjM4NDc3Y2MzOTQzOGJhODcwZGExNTA2ZmVjYzdjMzBkNzMwMTVmNTNjYWY0Mzc4YzRkZDhkNDk5ZTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdd0de312f56455387e46f23b09053bc",
+      "statement": "FetchRepository starts, resumes or retries downloads only when network use is allowed, and otherwise just logs a warning.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/data/repository/FetchRepository.kt#L120-L133",
+          "version": "repo-lines-v1:sha256:af6d4c5e6a75029a6398c676eb44aa9d7d815889e06b7baccaea0af9f0e87e2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNDE2YmQyYjZiMmY2Y2FkZjQyNmFkODgwODcwZGE2ZGQxNGI3Y2EzZDFkZjc3OGJjY2UwYTUzOWNkOGRmOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxOWFlNWYzM2ZlNGUxNWFkNTEyYTIwMWMwYTUzMzcwNTI4Y2NiODVmYTE0NDQzZjM3MjA3NmE1NGU2MzE1NTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MWMwMTJjZjllNzFkODI3ODI4MjFkMjI0Nzk5YzMyMDQzNzZjOTU5MWU5MDM1NDI2M2QyZWE1MWRjMzg5ZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3845868c430e4b5397de8ce44cca8f1c",
+      "statement": "FetchRepository, as the Fetch listener, drives download notifications: it shows progress only for items in DOWNLOADING status, shows a completed notification when the queue empties, cancels progress on cancel, error and removal, and removes the stored download row on deletion.",
+      "evidence": [
+        {
+          "resource": "repo://app/src/main/java/com/sethchhim/kuboo_client/data/repository/FetchRepository.kt#L31-L93",
+          "version": "repo-lines-v1:sha256:51e10b0b593302658c1e320576cdba22d98707e846c47a4aa93174305d4033fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YTVjNzQxMzIxZDM1Y2RmN2Y0MDNlYjdhMzI3MTMxY2U4NjRkYTA5MDcwN2ZkNTU3NDMzMDM2Y2RhMGRiNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYmNmYTE3NGJjN2MxYmMyYzc0ZmRiYzVjZjgyZDY2NTY4NmFmNGU4NTJlNmQ4NDAwYzFjMjI5M2RhOTA0MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkY2M3OTEwYTkxZjA3NjllMmRkMTdkMzIyZTEyNGFmMTIwZDc1ZGM2ZTdmMmJmZjRjNzgwODdjN2QwNTdjZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39894d468a7e4570b2a6cfa88e94ba73",
+      "statement": "Task_RemoteDownloadFile, used to fetch a book into the cache for reading, always closes the response, reuses an existing file whose length matches the announced content length, and reports any failure as a null result on the main thread.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/task/Task_RemoteDownloadFile.kt#L15-L45",
+          "version": "repo-lines-v1:sha256:2a681c28640695ed5857a59443a0db2e05951ff6c519bb46b094726572f4bc2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZTQyYzMyOTdjOGNhYjMwMDdlMGMxN2U1OTA5YjVkYzJiYjVjMjZjMGQxZjZlMzEyYzcyNzRkMjYyODQ5ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNWQ3NjlmZWE3ZjA0MDUyMjk0YmNmYWJjMzVlOGNlMDEyYmY1YWIwNTZjNGQ5OWY1Y2E1YWU2ZTEwNzFhNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MjNjMzFjMzYzMmNmMmU3OWU5N2MyZTA1ZmE2ZTU0ZjYwMDdjYjdiNDE5YTNhNjZhNzBmMDFmNDk5Y2ZjODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_483db27c9f4f43f493e1a918d8df742d",
+      "statement": "ResponseBody.saveTo streams to a temporary .part file, accepts it only if the received length equals the announced length, then renames it over the target, so an interrupted transfer never leaves a file under the real name.",
+      "evidence": [
+        {
+          "resource": "repo://libs/kuboo_remote/src/main/java/com/sethchhim/kuboo_remote/task/Task_RemoteDownloadFile.kt#L54-L74",
+          "version": "repo-lines-v1:sha256:a6819751ffcf5080db2401003ea85b2a2b8ea72b7393c83f40d53e629239dbad:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYzVkOGVjN2Q1M2E5MTkzMzI1NjYzZGMwZTdjYmZiZDgzZTg3ZGY3N2UxYzk2NmI2NjU3ZmU2NTc4NDBlMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-27T17:53:03.066Z"
+  }
+}
