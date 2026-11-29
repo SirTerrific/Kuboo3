@@ -2,6 +2,12 @@
 <changelog bulletedList="true">
 
     <changelogversion
+        changeDate="Nov 28, 2026"
+        versionName="1.2.43">
+        <changelogtext>update libraries</changelogtext>
+    </changelogversion>
+
+    <changelogversion
         changeDate="Oct 27, 2026"
         versionName="1.2.42">
         <changelogtext>keep a download from leaving a broken file when it is interrupted</changelogtext>
