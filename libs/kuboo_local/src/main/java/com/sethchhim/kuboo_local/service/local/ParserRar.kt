@@ -14,7 +14,7 @@ class ParserRar : ParserBase(), Parser {
 
     private val mHeaders = ArrayList<FileHeader>()
 
-    private lateinit var mArchive: Archive
+    private var mArchive: Archive? = null
 
     @Throws(IOException::class)
     override fun parse(file: File) {
@@ -24,7 +24,8 @@ class ParserRar : ParserBase(), Parser {
             throw IOException("unable to open archive")
         }
 
-        var header = mArchive.nextFileHeader()
+        val archive = mArchive ?: return
+        var header = archive.nextFileHeader()
         while (header != null) {
             if (!header.isDirectory) {
                 val name = getName(header)
@@ -33,7 +34,7 @@ class ParserRar : ParserBase(), Parser {
                 }
             }
 
-            header = mArchive.nextFileHeader()
+            header = archive.nextFileHeader()
         }
 
         mHeaders.sortBy { getName(it) }
@@ -64,13 +65,13 @@ class ParserRar : ParserBase(), Parser {
     @Throws(Exception::class)
     override fun getPage(num: Int): InputStream = synchronized(this) {
         val output = ByteArrayOutputStream()
-        mArchive.extractFile(mHeaders[num], output)
+        (mArchive ?: throw IOException("Archive is not open")).extractFile(mHeaders[num], output)
         return ByteArrayInputStream(output.toByteArray())
     }
 
     @Throws(IOException::class)
     override fun destroy() {
-        mArchive.close()
+        mArchive?.close()
     }
 
 }

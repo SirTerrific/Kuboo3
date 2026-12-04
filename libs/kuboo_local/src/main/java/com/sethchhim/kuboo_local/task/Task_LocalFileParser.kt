@@ -6,7 +6,8 @@ import java.io.File
 
 class Task_LocalFileParser(filePath: String) {
 
-    lateinit var parser: Parser
+    // An unknown extension gets the zip parser, which fails on open and leaves 0 pages instead of crashing.
+    var parser: Parser = ParserZip()
 
     init {
         when {

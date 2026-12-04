@@ -7,7 +7,8 @@ import androidx.work.WorkerParameters
 import com.sethchhim.kuboo_client.BaseApplication
 import com.sethchhim.kuboo_client.Constants
 import com.sethchhim.kuboo_client.util.SharedPrefsHelper
-import com.sethchhim.kuboo_remote.model.Login
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 
@@ -22,13 +23,20 @@ class TrackingWorker(context: Context, workerParams: WorkerParameters) : Worker(
 
     override fun doWork(): ListenableWorker.Result {
         sharedPrefsHelper.restoreSettings()
-        val login = Login().apply {
-            nickname = inputData.getString(Constants.KEY_LOGIN_NICKNAME) ?: ""
-            server = inputData.getString(Constants.KEY_LOGIN_SERVER) ?: ""
-            username = inputData.getString(Constants.KEY_LOGIN_USERNAME) ?: ""
-            password = inputData.getString(Constants.KEY_LOGIN_PASSWORD) ?: ""
-        }
-        trackingService.startTrackingServiceSingle(login)
-        return Result.success()
+        // The password is not kept in the work data, which WorkManager stores in clear text:
+        // the account is read back from the encrypted server list.
+        val server = inputData.getString(Constants.KEY_LOGIN_SERVER).orEmpty()
+        val username = inputData.getString(Constants.KEY_LOGIN_USERNAME).orEmpty()
+        val login = sharedPrefsHelper.getServerList().firstOrNull { it.server == server && it.username == username }
+                ?: return Result.success()
+
+        // Wait for the tracking to end, or the system may stop the process before it did anything.
+        val finished = CountDownLatch(1)
+        trackingService.startTrackingServiceSingle(login) { finished.countDown() }
+        return if (finished.await(TRACKING_TIMEOUT_MINUTES, TimeUnit.MINUTES)) Result.success() else Result.retry()
+    }
+
+    private companion object {
+        const val TRACKING_TIMEOUT_MINUTES = 5L
     }
 }

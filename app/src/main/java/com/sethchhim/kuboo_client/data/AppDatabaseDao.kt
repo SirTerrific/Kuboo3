@@ -7,26 +7,9 @@ import com.sethchhim.kuboo_client.data.model.Download
 import com.sethchhim.kuboo_client.data.model.Favorite
 import com.sethchhim.kuboo_client.data.model.Log
 import com.sethchhim.kuboo_client.data.model.Recent
-import com.sethchhim.kuboo_remote.model.Login
 
 @Dao
 interface AppDatabaseDao {
-
-    //Login
-    @Query("select * from Login")
-    fun getAllLogins(): LiveData<List<Login>>
-
-    @Query("select * from Login where id = :id")
-    fun findLoginsById(id: Long): LiveData<Login>
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertLogin(loginItem: Login)
-
-    @Update(onConflict = OnConflictStrategy.REPLACE)
-    fun updateLogin(loginItem: Login)
-
-    @Delete
-    fun deleteLogin(loginItem: Login)
 
     //Recent
     @Query("select * from Recent")

@@ -1,44 +1,44 @@
 package com.sethchhim.kuboo_local.service.local
 
-
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
-import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
-import java.io.*
-import java.util.*
+import org.apache.commons.compress.archivers.tar.TarFile
+import java.io.ByteArrayInputStream
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
 
 class ParserTar : ParserBase(), Parser {
 
-    private lateinit var mEntries: MutableList<TarEntry>
-
-    private inner class TarEntry(internal val entry: TarArchiveEntry, internal val bytes: ByteArray)
+    private var mEntries: List<TarArchiveEntry> = emptyList()
+    private var mTarFile: TarFile? = null
 
     @Throws(IOException::class)
     override fun parse(file: File) {
-        mEntries = ArrayList()
-
-        val fis = BufferedInputStream(FileInputStream(file))
-        val `is` = TarArchiveInputStream(fis)
-        var entry: TarArchiveEntry? = `is`.nextTarEntry
-        while (entry != null) {
-            if (entry.isDirectory) {
-                continue
-            }
-            if (isImage(entry.name)) {
-                mEntries.add(TarEntry(entry, `is`.readBytes()))
-            }
-            entry = `is`.nextTarEntry
+        val tarFile = TarFile(file)
+        mTarFile = tarFile
+        val images = ArrayList<TarArchiveEntry>()
+        for (entry in tarFile.entries) {
+            if (entry.isDirectory) continue
+            if (isImage(entry.name)) images.add(entry)
+            if (isComicInfo(entry.name)) handleComicInfo(tarFile.getInputStream(entry))
         }
-
-        mEntries.sortBy { it.entry.name }
+        mEntries = images.sortedBy { it.name }
     }
 
     override fun numPages() = mEntries.size
 
     @Throws(IOException::class)
-    override fun getPage(num: Int) = ByteArrayInputStream(mEntries[num].bytes)
+    override fun getPage(num: Int): InputStream {
+        val tarFile = mTarFile ?: throw IOException("Archive is not open")
+        synchronized(this) {
+            return ByteArrayInputStream(tarFile.getInputStream(mEntries[num]).use { it.readBytes() })
+        }
+    }
 
     @Throws(IOException::class)
-    override fun destroy() {
+    override fun destroy() = synchronized(this) {
+        mTarFile?.close()
+        mTarFile = null
     }
 
 }

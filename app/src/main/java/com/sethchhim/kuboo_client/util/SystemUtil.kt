@@ -146,11 +146,7 @@ class SystemUtil(private val context: Context) {
 
     private fun getCacheDir() = context.cacheDir
 
-    private fun getCacheSize(): String {
-        var size: Long = 0
-        size += getDirSize(getCacheDir())
-        return size.toReadable()
-    }
+    private fun getCacheSize() = getCacheDir().walk().filter { it.isFile }.sumOf { it.length() }.toReadable()
 
     internal fun getStorageList(): Array<String> {
         try {
@@ -188,28 +184,11 @@ class SystemUtil(private val context: Context) {
         return arrayOf()
     }
 
-    private fun getDirSize(directory: File): Long {
-        var size: Long = 0
-        try {
-            for (file in directory.listFiles()!!) {
-                if (file != null && file.isDirectory) {
-                    size += getDirSize(file)
-                } else if (file != null && file.isFile) {
-                    size += file.length()
-                }
-            }
-        } catch (e: NullPointerException) {
-            e.printStackTrace()
-        }
-
-        return size
-    }
-
     internal fun deleteCache() {
         try {
             val startTime = System.currentTimeMillis()
             val oldCacheSize = getCacheSize()
-            deleteDir(getCacheDir())
+            getCacheDir().deleteRecursively()
             val newCacheSize = getCacheSize()
             val stopTime = System.currentTimeMillis()
             val elapsedTime = stopTime - startTime
@@ -217,20 +196,6 @@ class SystemUtil(private val context: Context) {
         } catch (ignored: Exception) {
             Timber.e("[CACHE] Failed to deleteDownload cache!")
         }
-    }
-
-    private fun deleteDir(directory: File): Boolean {
-        if (directory.isDirectory) {
-            val children = directory.list()
-            children.forEach {
-                Timber.i("[CACHE] Deleting file: $it")
-                val success = deleteDir(File(directory, it))
-                if (!success) {
-                    return false
-                }
-            }
-        }
-        return directory.delete()
     }
 
     internal fun requestExitApplication() {

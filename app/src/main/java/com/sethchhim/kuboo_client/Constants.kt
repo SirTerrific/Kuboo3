@@ -46,8 +46,6 @@ object Constants {
     internal const val KEY_HOME_LAYOUT = "KEY_HOME_LAYOUT"
     internal const val KEY_KEEP_SCREEN_ON = "KEY_KEEP_SCREEN_ON"
     internal const val KEY_LOGIN_LIST = "KEY_LOGIN_LIST"
-    internal const val KEY_LOGIN_NICKNAME = "KEY_LOGIN_NICKNAME"
-    internal const val KEY_LOGIN_PASSWORD = "KEY_LOGIN_PASSWORD"
     internal const val KEY_LOGIN_SERVER = "KEY_LOGIN_SERVER"
     internal const val KEY_LOGIN_USERNAME = "KEY_LOGIN_USERNAME"
     internal const val KEY_MARK_FINISHED = "KEY_MARK_FINISHED"

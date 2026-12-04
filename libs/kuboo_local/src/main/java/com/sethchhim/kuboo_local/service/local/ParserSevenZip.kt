@@ -6,48 +6,41 @@ import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
-import java.util.*
 
 class ParserSevenZip : ParserBase(), Parser {
 
-    private lateinit var mEntries: MutableList<SevenZEntry>
-
-    private inner class SevenZEntry(internal val entry: SevenZArchiveEntry, internal val bytes: ByteArray)
+    private var mEntries: List<SevenZArchiveEntry> = emptyList()
+    private var mSevenZFile: SevenZFile? = null
 
     @Throws(IOException::class)
     override fun parse(file: File) {
-        mEntries = ArrayList()
-
         val sevenZFile = SevenZFile(file)
-        var entry: SevenZArchiveEntry? = sevenZFile.nextEntry
-        while (entry != null) {
-            if (entry.isDirectory) {
-                continue
-            }
-            val name = entry.name
-            if (isImage(name)) {
-                val content = ByteArray(entry.size.toInt())
-                sevenZFile.read(content)
-                mEntries.add(SevenZEntry(entry, content))
-            }
-            if (isComicInfo(name)) {
-                val content = ByteArray(entry.size.toInt())
-                sevenZFile.read(content)
-                handleComicInfo(ByteArrayInputStream(SevenZEntry(entry, content).bytes))
-            }
-            entry = sevenZFile.nextEntry
+        mSevenZFile = sevenZFile
+        val images = ArrayList<SevenZArchiveEntry>()
+        for (entry in sevenZFile.entries) {
+            if (entry.isDirectory) continue
+            if (isImage(entry.name)) images.add(entry)
+            if (isComicInfo(entry.name)) handleComicInfo(sevenZFile.getInputStream(entry))
         }
-
-        mEntries.sortBy { it.entry.name }
+        mEntries = images.sortedBy { it.name }
     }
 
     override fun numPages() = mEntries.size
 
+    // A page is read when asked for, so the whole archive never sits in memory.
+    // shortcut: a solid cb7 is one compressed block, so going back a page decompresses from its start (slow on big files).
     @Throws(IOException::class)
-    override fun getPage(num: Int): InputStream = ByteArrayInputStream(mEntries[num].bytes)
+    override fun getPage(num: Int): InputStream {
+        val sevenZFile = mSevenZFile ?: throw IOException("Archive is not open")
+        synchronized(this) {
+            return ByteArrayInputStream(sevenZFile.getInputStream(mEntries[num]).use { it.readBytes() })
+        }
+    }
 
     @Throws(IOException::class)
-    override fun destroy() {
+    override fun destroy() = synchronized(this) {
+        mSevenZFile?.close()
+        mSevenZFile = null
     }
 
 }

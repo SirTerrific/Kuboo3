@@ -3,8 +3,6 @@ package com.sethchhim.kuboo_client.service
 import androidx.work.*
 import com.sethchhim.kuboo_client.BaseApplication
 import com.sethchhim.kuboo_client.BuildConfig
-import com.sethchhim.kuboo_client.Constants.KEY_LOGIN_NICKNAME
-import com.sethchhim.kuboo_client.Constants.KEY_LOGIN_PASSWORD
 import com.sethchhim.kuboo_client.Constants.KEY_LOGIN_SERVER
 import com.sethchhim.kuboo_client.Constants.KEY_LOGIN_USERNAME
 import com.sethchhim.kuboo_client.Constants.TAG_TRACKING_SERVICE
@@ -20,6 +18,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
 class TrackingService {
@@ -40,10 +39,8 @@ class TrackingService {
                 .build()
         val login = viewModel.getActiveLogin()
         val inputData = Data.Builder()
-                .putString(KEY_LOGIN_NICKNAME, login.nickname)
                 .putString(KEY_LOGIN_SERVER, login.server)
                 .putString(KEY_LOGIN_USERNAME, login.username)
-                .putString(KEY_LOGIN_PASSWORD, login.password)
                 .build()
         val trackingWork = when (BuildConfig.DEBUG) {
             true -> PeriodicWorkRequest
@@ -60,20 +57,22 @@ class TrackingService {
         WorkManager.getInstance().enqueueUniquePeriodicWork(TAG_TRACKING_SERVICE, ExistingPeriodicWorkPolicy.REPLACE, trackingWork)
     }
 
-    internal fun startTrackingServiceSingle(login: Login) {
+    internal fun startTrackingServiceSingle(login: Login, onFinished: () -> Unit = {}) {
         GlobalScope.launch(Dispatchers.Main) {
             viewModel.getDownloadList(favoriteCompressed = true).observeForever {
-                it?.let {
-                    it
-                            .filter { it.isFavorite }
-                            .forEach { startTrackingByBook(login, it) }
-                    kubooRemote.resumeAll()
+                if (it == null) {
+                    onFinished()
+                    return@observeForever
                 }
+                val favorites = it.filter { it.isFavorite }
+                val bookFinished = afterAll(favorites.size, onFinished)
+                favorites.forEach { startTrackingByBook(login, it, bookFinished) }
+                kubooRemote.resumeAll()
             }
         }
     }
 
-    internal fun startTrackingByBook(login: Login, book: Book) {
+    internal fun startTrackingByBook(login: Login, book: Book, onFinished: () -> Unit = {}) {
         val isBookServerMatchActiveServer = login.server == book.server
         if (isBookServerMatchActiveServer) {
             Timber.d("Tracking of book start: title[${book.title}] isBookServerMatchActiveServer[$isBookServerMatchActiveServer]")
@@ -81,24 +80,28 @@ class TrackingService {
             viewModel.getSeriesNeighborsRemote(login, book, book.server.resolveLink(book.linkXmlPath), Settings.DOWNLOAD_TRACKING_LIMIT).observeForever {
                 it?.let { result ->
                     val mutableResult = result.apply { forEach { it.isFavorite = true } }.toMutableList()
-                    handleResult(login, mutableResult, book, startTime)
+                    handleResult(login, mutableResult, book, startTime, onFinished)
                 }
-                        ?: Timber.e("Tracking of book failed to getSeriesNeighborsRemote: title[${book.title}]")
+                        ?: run {
+                            Timber.e("Tracking of book failed to getSeriesNeighborsRemote: title[${book.title}]")
+                            onFinished()
+                        }
             }
         } else {
             Timber.w("Tracking of book failed to match active server: title[${book.title}] isBookServerMatchActiveServer[$isBookServerMatchActiveServer]")
+            onFinished()
         }
     }
 
-    private fun handleResult(login: Login, seriesNeighbors: MutableList<Book>, book: Book, startTime: Long) {
+    private fun handleResult(login: Login, seriesNeighbors: MutableList<Book>, book: Book, startTime: Long, onFinished: () -> Unit) {
         val isRequireNextPage = seriesNeighbors.size < Settings.DOWNLOAD_TRACKING_LIMIT && book.linkNext.isNotEmpty()
         when (isRequireNextPage) {
-            true -> getRemainingSeriesNeighbors(login, seriesNeighbors, book, startTime)
-            false -> handleResultFinal(login, book, seriesNeighbors, startTime)
+            true -> getRemainingSeriesNeighbors(login, seriesNeighbors, book, startTime, onFinished)
+            false -> handleResultFinal(login, book, seriesNeighbors, startTime, onFinished)
         }
     }
 
-    private fun getRemainingSeriesNeighbors(login: Login, seriesNeighbors: MutableList<Book>, book: Book, startTime: Long) {
+    private fun getRemainingSeriesNeighbors(login: Login, seriesNeighbors: MutableList<Book>, book: Book, startTime: Long, onFinished: () -> Unit) {
         val remainingCount = Settings.DOWNLOAD_TRACKING_LIMIT - seriesNeighbors.size
         val url = book.server.resolveLink(book.linkNext)
         viewModel.getSeriesNeighborsNextPageRemote(login, url, seriesLimit = remainingCount).observeForever {
@@ -109,11 +112,11 @@ class TrackingService {
                     seriesNeighbors.addAll(it)
                 }
             }
-            handleResultFinal(login, book, seriesNeighbors, startTime)
+            handleResultFinal(login, book, seriesNeighbors, startTime, onFinished)
         }
     }
 
-    private fun handleResultFinal(login: Login, book: Book, seriesNeighbors: MutableList<Book>, startTime: Long) {
+    private fun handleResultFinal(login: Login, book: Book, seriesNeighbors: MutableList<Book>, startTime: Long, onFinished: () -> Unit) {
         val elapsedTime = System.currentTimeMillis() - startTime
         Timber.d("Tracking of book finished.  title[${book.title}] [$elapsedTime ms]")
         if (seriesNeighbors.isNotEmpty()) {
@@ -127,6 +130,14 @@ class TrackingService {
             viewModel.deleteFetchDownloadsNotInList(doNotDeleteList)
             viewModel.startFetchDownloads(login, seriesNeighbors, Settings.DOWNLOAD_SAVE_PATH)
         }
+        onFinished()
     }
 
+}
+
+/** Returns a callback that runs [onFinished] once it has been called [count] times; at once when [count] is 0. */
+internal fun afterAll(count: Int, onFinished: () -> Unit): () -> Unit {
+    val pending = AtomicInteger(count)
+    if (count == 0) onFinished()
+    return { if (pending.decrementAndGet() == 0) onFinished() }
 }

@@ -8,20 +8,20 @@ import java.util.zip.ZipFile
 
 class ParserZip : ParserBase(), Parser {
 
-    private lateinit var mEntries: ArrayList<ZipEntry>
-    private lateinit var mZipFile: ZipFile
+    private val mEntries = ArrayList<ZipEntry>()
+    private var mZipFile: ZipFile? = null
 
     @Throws(IOException::class)
     override fun parse(file: File) {
-        mZipFile = ZipFile(file.absolutePath)
-        mEntries = ArrayList()
+        val zipFile = ZipFile(file.absolutePath)
+        mZipFile = zipFile
 
-        val e = mZipFile.entries()
+        val e = zipFile.entries()
         while (e.hasMoreElements()) {
             e.nextElement()?.apply {
                 if (!isDirectory) {
                     if (isImage(name)) mEntries.add(this)
-                    if (isComicInfo(name)) handleComicInfo(mZipFile.getInputStream(this))
+                    if (isComicInfo(name)) handleComicInfo(zipFile.getInputStream(this))
                 }
             }
         }
@@ -32,9 +32,12 @@ class ParserZip : ParserBase(), Parser {
     override fun numPages() = mEntries.size
 
     @Throws(IOException::class)
-    override fun getPage(num: Int) = mZipFile.getInputStream(mEntries[num])
+    override fun getPage(num: Int) = (mZipFile ?: throw IOException("Archive is not open")).getInputStream(mEntries[num])
 
     @Throws(IOException::class)
-    override fun destroy() = mZipFile.close()
+    override fun destroy() {
+        mZipFile?.close()
+        mZipFile = null
+    }
 
 }

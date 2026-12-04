@@ -7,7 +7,8 @@
     defence in depth: it declares a Login entity too, and neither copy of the credentials
     has any reason to leave the device.
 
-    Reading history, downloads and preferences are still backed up.
+    Reading history, favorites and the download list live in that same database, so they
+    are not backed up either. Only the preferences are.
 -->
 <full-backup-content>
     <exclude domain="database" path="ROOM_DATABASE"/>
