@@ -1,5 +1,7 @@
 # Kuboo3
 
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
+
 A maintained fork of [Kuboo](https://github.com/sethchhim/Kuboo) by Seth Chhim, whose
 development stopped in 2019. Kuboo3 adds support for Ubooquity 3 and brings the build
 back to current Android tooling.
