@@ -1,6 +1,5 @@
 # Kuboo3
 [![Build](https://github.com/SirTerrific/Kuboo3/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/SirTerrific/Kuboo3/actions/workflows/build.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific) [![License](https://img.shields.io/github/license/SirTerrific/Kuboo3)](LICENSE) [![Release](https://img.shields.io/github/v/release/SirTerrific/Kuboo3)](https://github.com/SirTerrific/Kuboo3/releases/latest) ![Android](https://img.shields.io/badge/Android-app-3DDC84?logo=android&logoColor=white)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
 
 A maintained fork of [Kuboo](https://github.com/sethchhim/Kuboo) by Seth Chhim, whose
 development stopped in 2019. Kuboo3 adds support for Ubooquity 3 and brings the build
