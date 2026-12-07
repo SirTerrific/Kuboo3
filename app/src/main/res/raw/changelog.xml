@@ -2,6 +2,12 @@
 <changelog bulletedList="true">
 
     <changelogversion
+        changeDate="Dec 7, 2026"
+        versionName="1.2.45">
+        <changelogtext>donation link now points to Ko-fi</changelogtext>
+    </changelogversion>
+
+    <changelogversion
         changeDate="Dec 4, 2026"
         versionName="1.2.44">
         <changelogtext>fix comic archives (7z, tar) that could freeze or run out of memory</changelogtext>

@@ -286,7 +286,7 @@ Panel doble"</string>
     <string name="about_develop_message">"Kuboo3 lo mantiene SirTerrific, junto con Claude, el asistente de programación de Anthropic. Cada cambio se prueba con un servidor Ubooquity 3 real antes de publicarse.
     \n \nKuboo, del que esto es un fork, fue escrito por Seth Chhim para su propio uso y compartido con una pequeña comunidad de lectores. Su desarrollo se detuvo en 2019: informe de cualquier problema de esta versión en la página del fork y no a él.
     \n \nAgradecimiento especial a Tom por crear Ubooquity."</string>
-    <string name="about_donate">"☕ Invítame a un café"</string>
+    <string name="about_donate">"☕ Apóyame en Ko-fi"</string>
     <string name="reader_link_not_found">"Este enlace no lleva a ninguna parte de este libro."</string>
     <string name="settings_allow_self_signed">"Aceptar certificados autofirmados"</string>
     <string name="settings_allow_self_signed_summary">"Solo para un servidor https cuyo certificado firmó usted mismo. Mientras esté activado, nada distingue a su servidor de alguien que responda en su lugar."</string>
