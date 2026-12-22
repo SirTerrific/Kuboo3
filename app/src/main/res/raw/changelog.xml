@@ -10,7 +10,8 @@
         <changelogtext>marking books as read no longer resets their position, and an epub now resumes where it was left on another device</changelogtext>
         <changelogtext>epub: show every part of the book and its pictures, and report a damaged file instead of crashing (positions saved before may open a little off)</changelogtext>
         <changelogtext>keep the password out of backups and logs, and never send one server’s password to another</changelogtext>
-        <changelogtext>fix searches containing &amp; or #, loading screens that never ended and truncated titles</changelogtext>
+        <changelogtext>fix searches containing an ampersand or #, loading screens that never ended and truncated titles</changelogtext>
+        <changelogtext>fix a black screen on an epub without a cover</changelogtext>
         <changelogtext>update libraries</changelogtext>
     </changelogversion>
 

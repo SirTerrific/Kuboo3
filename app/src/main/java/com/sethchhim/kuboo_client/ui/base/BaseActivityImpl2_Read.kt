@@ -249,6 +249,8 @@ open class BaseActivityImpl2_Read : BaseActivityImpl1_Dialog() {
         hideBookmarkDialog()
         startPreload(readData.apply {
             if (book.currentPage != 0) book.currentPage = 0
+            // an epub keeps its position here, not in currentPage
+            book.bookMark = ""
         })
     }
 
