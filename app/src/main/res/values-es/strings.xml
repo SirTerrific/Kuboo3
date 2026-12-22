@@ -133,7 +133,6 @@ La imagen se considera ANCHA si el ancho es mayor o igual a la longitud."</strin
     <string name="main_latest">"Último"</string>
     <string name="main_latest_added">"Último agregado"</string>
     <string name="main_latest_no_items_found">"¡No se encontraron ítems!"</string>
-    <string name="main_log">"Log"</string>
     <string name="main_more">"MÁS"</string>
     <string name="main_no_server_detected">"¡No se detectó servidor!"</string>
     <string name="main_open_drawer">"Abrir cajón"</string>

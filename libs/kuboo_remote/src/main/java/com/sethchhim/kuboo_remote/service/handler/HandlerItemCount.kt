@@ -22,6 +22,7 @@ class HandlerItemCount(private val itemCountList: MutableList<String>) : Default
         if (qName != null) {
             if (qName.equals("TITLE", ignoreCase = true)) {
                 itemCount = true
+                mEntity.ItemCount = ""
             }
         }
     }
@@ -45,7 +46,7 @@ class HandlerItemCount(private val itemCountList: MutableList<String>) : Default
     @Throws(SAXException::class)
     override fun characters(ch: CharArray, start: Int, length: Int) {
         if (itemCount) {
-            mEntity.ItemCount = String(ch, start, length)
+            mEntity.ItemCount += String(ch, start, length)
             if (isDebugItemCountHandler) Timber.d("Found item count: ${mEntity.ItemCount}")
         }
     }

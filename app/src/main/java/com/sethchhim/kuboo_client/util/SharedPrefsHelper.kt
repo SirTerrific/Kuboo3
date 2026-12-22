@@ -170,43 +170,6 @@ class SharedPrefsHelper(val context: Context) {
         }
     }
 
-    fun addLogin(login: Login) {
-        val serverList = getServerList()
-        val newList = mutableListOf<Login>()
-
-        if (serverList.isEmpty()) {
-            newList.add(login)
-        } else {
-            var isMatchFound = false
-            serverList.forEach {
-                val isMatch = it.server == login.server
-                if (isMatch) {
-                    newList.add(login)
-                    isMatchFound = true
-                } else {
-                    newList.add(it)
-                }
-            }
-            if (!isMatchFound) newList.add(login)
-        }
-
-        saveServerList(newList)
-    }
-
-    fun deleteLogin(login: Login) {
-        val serverList = getServerList()
-        val removeList = arrayListOf<Login>()
-        serverList.forEach {
-            val isMatch = it.nickname == login.nickname
-                    && it.server == login.server
-                    && it.username == login.username
-                    && it.password == login.password
-            if (isMatch) removeList.add(it)
-        }
-        serverList.removeAll(removeList)
-        saveServerList(serverList)
-    }
-
     fun isFirstDownload(): Boolean {
         val isFirstDownload = sharedPreferences.getBoolean(KEY_FIRST_DOWNLOAD, true)
         if (isDebugSharedPreferencesHelper) Timber.i("Loading IS_FIRST_DOWNLOAD: $isFirstDownload")

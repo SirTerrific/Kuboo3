@@ -1,11 +1,8 @@
 package com.sethchhim.kuboo_client.data.repository
 
-import com.sethchhim.kuboo_client.Extensions.guessFileName
 import com.sethchhim.kuboo_client.data.task.download.*
 import com.sethchhim.kuboo_remote.model.Book
 import com.tonyodev.fetch2.Download
-import java.io.File
-import java.net.URL
 
 class DownloadsRepository {
 
@@ -18,12 +15,7 @@ class DownloadsRepository {
         false -> Task_DownloadGetAll().liveData
     }
 
-    internal fun addDownloads(list: List<Book>, savePath: String) = list.forEach {
-        val stringUrl = it.getAcquisitionUrl()
-        val fileName = URL(stringUrl).guessFileName()
-        it.filePath = "$savePath${File.separator}$fileName"
-        addDownload(it)
-    }
+    internal fun addDownloads(list: List<Book>) = list.forEach { addDownload(it) }
 
     internal fun addDownload(book: Book) = Task_DownloadInsert(book).liveData
 

@@ -17,7 +17,7 @@ class Task_DownloadDelete(book: Book) : Task_LocalBase() {
         executors.diskIO.execute {
             try {
                 appDatabaseDao.getAllBookDownload()
-                        .filter { it.id == download.id }
+                        .filter { it.id == download.id && it.server == download.server }
                         .forEach { appDatabaseDao.deleteDownload(it) }
                 val result = appDatabaseDao.getAllBookDownload().downloadListToBookList()
                 executors.mainThread.execute { liveData.value = result }

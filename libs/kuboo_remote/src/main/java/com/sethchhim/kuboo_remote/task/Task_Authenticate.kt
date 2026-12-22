@@ -59,6 +59,8 @@ class Task_Authenticate(val kubooRemote: KubooRemote, login: Login) {
                         }
                     }
                 }
+                // without a salt nothing was posted, and the caller would wait for ever
+                if (!isSaltValid) kubooRemote.mainThread.execute { liveData.value = false }
                 inputStream?.close()
                 response.close()
             } catch (e: Exception) {

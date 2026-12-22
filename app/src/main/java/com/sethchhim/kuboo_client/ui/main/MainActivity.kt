@@ -125,7 +125,6 @@ open class MainActivity : MainActivityImpl2_Selection(), BottomNavigationView.On
         when (item.itemId) {
             R.id.main_overflow_about -> showActivityAbout()
             R.id.main_overflow_select_all -> selectAll()
-            R.id.main_overflow_log -> showActivityLog()
             R.id.main_action_browser_layout -> toggleBrowserLayout()
             R.id.main_action_https -> showDialogHttps()
             R.id.main_action_download -> startSelectionDownload()

@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import com.sethchhim.kuboo_remote.KubooRemote
 import com.sethchhim.kuboo_remote.model.Book
 import com.sethchhim.kuboo_remote.model.Login
+import com.sethchhim.kuboo_remote.util.applyServerMark
 import okhttp3.Call
 import okhttp3.ResponseBody
 import org.json.JSONObject
@@ -17,6 +18,11 @@ class Task_RemoteUserApiGet(kubooRemote: KubooRemote, login: Login, book: Book) 
     init {
         kubooRemote.networkIO.execute {
             try {
+                // the credentials of one server never go to another
+                if (!isOwnServer) {
+                    kubooRemote.mainThread.execute { liveData.value = null }
+                    return@execute
+                }
                 val call = okHttpHelper.getCall(login, stringUrl, javaClass.simpleName)
                 val response = call.execute()
                 val responseBody = response.body
@@ -73,8 +79,7 @@ class Task_RemoteUserApiGet(kubooRemote: KubooRemote, login: Login, book: Book) 
      * no finished flag, so isFinished keeps whatever was stored locally.
      */
     private fun handlePlainResult(result: String) {
-        val page = result.substringBefore("#").toIntOrNull()
-        if (page != null) book.currentPage = page
+        book.applyServerMark(result)
 
         val elapsedTime = System.currentTimeMillis() - startTime
         Timber.d("UserApi get is successful: title[${book.title}] savedPage[${book.currentPage} of ${book.totalPages}] mark[$result] stringUrl[$stringUrl] time[$elapsedTime milliseconds]")
@@ -86,6 +91,8 @@ class Task_RemoteUserApiGet(kubooRemote: KubooRemote, login: Login, book: Book) 
             if (result == true) {
                 val secondCall = call.clone()
                 secondCall.retry()
+            } else {
+                liveData.value = null
             }
         }
     }
@@ -101,8 +108,8 @@ class Task_RemoteUserApiGet(kubooRemote: KubooRemote, login: Login, book: Book) 
                 kubooRemote.mainThread.execute { liveData.value = null }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
             Timber.e("message[$e] secondAttempt[true]")
+            kubooRemote.mainThread.execute { liveData.value = null }
         }
     }
 

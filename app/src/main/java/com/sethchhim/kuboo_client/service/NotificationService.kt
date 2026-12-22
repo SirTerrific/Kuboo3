@@ -1,6 +1,8 @@
 package com.sethchhim.kuboo_client.service
 
 import android.annotation.TargetApi
+import com.sethchhim.kuboo_client.Constants
+import com.sethchhim.kuboo_client.ui.splash.SplashActivity
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -151,12 +153,12 @@ class NotificationService(val context: Context, val kubooRemote: KubooRemote) {
     //======================================INTENT==================================================
 
     private fun getSelectionIntent(cancelCompleted: Boolean): PendingIntent? {
-        val intent = Intent(context, IntentService::class.java)
-        intent.action = when (cancelCompleted) {
-            true -> IntentService.DOWNLOAD_FRAGMENT_ACTION_AND_CANCEL_COMPLETED
-            false -> IntentService.DOWNLOAD_FRAGMENT_ACTION
-        }
-        return PendingIntent.getService(context, 0, intent, PENDING_INTENT_FLAGS)
+        // straight to the activity: Android 12 stops a service that opens one on a notification tap
+        val intent = Intent(context, SplashActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        intent.putExtra(Constants.ARG_REQUEST_DOWNLOAD_FRAGMENT, true)
+        intent.putExtra(Constants.ARG_CANCEL_COMPLETED, cancelCompleted)
+        return PendingIntent.getActivity(context, if (cancelCompleted) 1 else 0, intent, PENDING_INTENT_FLAGS)
     }
 
     private fun getCancelFetchIntent(): PendingIntent {

@@ -45,7 +45,7 @@ android {
 dependencies {
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.18.1'
-    testImplementation "com.squareup.okhttp3:mockwebserver:4.12.0"
+    testImplementation "com.squareup.okhttp3:mockwebserver:4.12.1"
     androidTestImplementation 'androidx.test:runner:1.7.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
 
@@ -62,7 +62,7 @@ dependencies {
     // OkHttp 4 turned the client into a final class configured through its Builder;
     // this module still subclasses OkHttpClient and overrides cache(), cookieJar() and
     // interceptors(). Moving to 4.x means rewriting that client, not bumping a version.
-    final okhttp_version = "4.12.0"
+    final okhttp_version = "4.12.1"
     implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
     implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
 
@@ -71,7 +71,6 @@ dependencies {
     implementation "com.github.tonyofrancis.Fetch:fetch2:$fetch_version"
     implementation "com.github.tonyofrancis.Fetch:fetch2okhttp:$fetch_version"
 
-    implementation 'com.github.franmontiel:PersistentCookieJar:v1.0.1'
     implementation 'com.jakewharton.timber:timber:5.0.1'
     implementation 'commons-codec:commons-codec:1.23.0'
     implementation 'commons-io:commons-io:2.22.0'

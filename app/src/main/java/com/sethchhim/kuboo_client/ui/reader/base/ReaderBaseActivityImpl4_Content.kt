@@ -3,6 +3,10 @@ package com.sethchhim.kuboo_client.ui.reader.base
 import android.annotation.SuppressLint
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.sethchhim.kuboo_client.Extensions.removeAllObservers
 import com.sethchhim.kuboo_client.Temporary
 import com.sethchhim.kuboo_client.data.enum.Source
@@ -25,11 +29,21 @@ open class ReaderBaseActivityImpl4_Content : ReaderBaseActivityImpl3_Overlay() {
         return dualPaneLiveData
     }
 
-    protected fun populateSinglePaneList() {
-        viewModel.setSinglePaneList(when (isLocal) {
-            true -> viewModel.createLocalSinglePaneList(currentBook)
-            false -> viewModel.createRemoteSinglePaneReaderList(currentBook)
-        })
+    protected fun populateSinglePaneList(onReady: () -> Unit) {
+        if (!isLocal) {
+            viewModel.setSinglePaneList(viewModel.createRemoteSinglePaneReaderList(currentBook))
+            onReady()
+            return
+        }
+        // opening an archive reads it, which on a large solid 7z takes seconds
+        val book = currentBook
+        GlobalScope.launch(Dispatchers.Main) {
+            val list = withContext(Dispatchers.IO) { viewModel.createLocalSinglePaneList(book) }
+            if (!isDestroyed && book == currentBook) {
+                viewModel.setSinglePaneList(list)
+                onReady()
+            }
+        }
     }
 
     protected fun isDownload() = source == Source.DOWNLOAD

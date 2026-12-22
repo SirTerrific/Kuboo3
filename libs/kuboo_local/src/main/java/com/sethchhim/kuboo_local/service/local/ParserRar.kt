@@ -37,7 +37,7 @@ class ParserRar : ParserBase(), Parser {
             header = archive.nextFileHeader()
         }
 
-        mHeaders.sortBy { getName(it) }
+        mHeaders.sortWith(compareBy(NATURAL_ORDER) { getName(it) })
     }
 
     /** junrar 7+ resolves the unicode and non-unicode header names behind a single accessor. */

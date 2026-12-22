@@ -32,7 +32,7 @@ class Task_DownloadInsert(book: Book) : Task_LocalBase() {
     private fun AppDatabaseDao.deleteAllThatMatch(download: Download) {
         //deleteDownload all that match same series
         getAllBookDownload().forEach {
-            val isMatch = it.id == download.id
+            val isMatch = it.id == download.id && it.server == download.server
             if (isMatch) appDatabaseDao.deleteDownload(it)
         }
     }

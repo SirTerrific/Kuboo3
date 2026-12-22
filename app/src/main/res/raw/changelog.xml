@@ -2,6 +2,19 @@
 <changelog bulletedList="true">
 
     <changelogversion
+        changeDate="Dec 22, 2026"
+        versionName="1.2.46">
+        <changelogtext>fix a crash on the Pause and Resume buttons of the download notification, and make tapping it work again on Android 12 and later</changelogtext>
+        <changelogtext>fix page order in dual page mode and in archives with unpadded page numbers</changelogtext>
+        <changelogtext>downloads with the same file name no longer overwrite each other, and two servers no longer delete each other’s downloads or history</changelogtext>
+        <changelogtext>marking books as read no longer resets their position, and an epub now resumes where it was left on another device</changelogtext>
+        <changelogtext>epub: show every part of the book and its pictures, and report a damaged file instead of crashing (positions saved before may open a little off)</changelogtext>
+        <changelogtext>keep the password out of backups and logs, and never send one server’s password to another</changelogtext>
+        <changelogtext>fix searches containing &amp; or #, loading screens that never ended and truncated titles</changelogtext>
+        <changelogtext>update libraries</changelogtext>
+    </changelogversion>
+
+    <changelogversion
         changeDate="Dec 7, 2026"
         versionName="1.2.45">
         <changelogtext>donation link now points to Ko-fi</changelogtext>

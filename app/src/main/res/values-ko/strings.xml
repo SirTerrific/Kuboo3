@@ -137,7 +137,6 @@
     <string name="main_latest">"마지막"</string>
     <string name="main_latest_added">"마지막 추가된 책"</string>
     <string name="main_latest_no_items_found">"책이 없습니다!"</string>
-    <string name="main_log">"로그"</string>
     <string name="main_more">"더 보기"</string>
     <string name="main_no_server_detected">"서버를 찾을 수 없습니다!"</string>
     <string name="main_open_drawer">"서랍 열기"</string>

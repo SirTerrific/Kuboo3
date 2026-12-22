@@ -9,6 +9,7 @@ open class Task_RemoteUserApiBase(val kubooRemote: KubooRemote, val login: Login
 
     protected val okHttpHelper = kubooRemote.okHttpHelper
     protected val stringUrl = getRemoteBookmarkUrl(book)
+    protected val isOwnServer = login.server == book.server
 
     private fun getRemoteBookmarkUrl(book: Book): String {
         val stringBookmarkRequest = if (book.isEpub()) {

@@ -2,8 +2,6 @@ package com.sethchhim.kuboo_remote.service.remote
 
 import androidx.lifecycle.MutableLiveData
 import android.content.Context
-import android.webkit.MimeTypeMap
-import android.webkit.URLUtil
 import com.sethchhim.kuboo_remote.BuildConfig
 import com.sethchhim.kuboo_remote.client.OkHttpClientFactory
 import com.sethchhim.kuboo_remote.model.Book
@@ -48,35 +46,29 @@ class FetchService(val context: Context, okHttpClientFactory: OkHttpClientFactor
         Timber.d("onRequestQueueSuccess $request")
     }
 
-    private fun URL.guessFileName(): String {
-        val fileExtension = MimeTypeMap.getFileExtensionFromUrl(this.toString())
-        return URLUtil.guessFileName(this.toString(), null, fileExtension)
-    }
 
-    internal fun download(login: Login, downloadList: List<Book>, savePath: String) {
-        downloadList.forEach {
-            val request = createRequest(login, it, savePath)
-            deleteMatchingRequestsWithDifferentFileName(request)
-            fetch.enqueue(request, Func { r -> onRequestQueueSuccess(r) }, Func { e -> onRequestQueueFail(e) })
-        }
-    }
-
-    private fun deleteMatchingRequestsWithDifferentFileName(request: Request) {
-        getDownloads().observeForever {
-            it?.let {
-                it.forEach {
-                    val isRequestExistWithDifferentFileName = it.url == request.url && it.file != request.file
-                    if (isRequestExistWithDifferentFileName) delete(it)
-                }
+    /**
+     * Enqueues each book and sets its filePath to the file the download really goes to.
+     * A url already downloaded under [savePath] keeps its file, so older downloads are not fetched again.
+     */
+    internal fun download(login: Login, downloadList: List<Book>, savePath: String, onResolved: (List<Book>) -> Unit) {
+        fetch.getDownloads(Func { existing ->
+            downloadList.forEach { book ->
+                val url = book.getAcquisitionUrl()
+                val sameUrl = existing.filter { it.url == url }
+                val kept = sameUrl.firstOrNull { it.file.startsWith(savePath + File.separator) }?.file
+                book.filePath = kept ?: book.getDownloadPath(savePath)
+                // the save location changed: drop the copy in the old one
+                sameUrl.filter { it.file != book.filePath }.forEach { delete(it) }
+                val request = createRequest(login, book, url)
+                fetch.enqueue(request, Func { r -> onRequestQueueSuccess(r) }, Func { e -> onRequestQueueFail(e) })
             }
-        }
+            onResolved(downloadList)
+        })
     }
 
-    private fun createRequest(login: Login, book: Book, savePath: String): Request {
-        val stringUrl = book.server.resolveLink(book.linkAcquisition)
-        val stringFileName = URL(stringUrl).guessFileName()
-        val stringSavePath = "$savePath${File.separator}$stringFileName"
-        return Request(stringUrl, stringSavePath).apply {
+    private fun createRequest(login: Login, book: Book, url: String): Request {
+        return Request(url, book.filePath).apply {
             enqueueAction = EnqueueAction.DO_NOT_ENQUEUE_IF_EXISTING
             addHeader(Authentication.getAuthorizationHeaderName(), Authentication.getAuthorizationHeaderValue(login))
             this.groupId = book.getXmlId()
@@ -88,14 +80,17 @@ class FetchService(val context: Context, okHttpClientFactory: OkHttpClientFactor
 
     internal fun resume(download: Download) = fetch.resume(download.id)
 
-    internal fun resumeAll() = getDownloads().observeForever { result ->
-        result?.forEach { download ->
-            when {
-                download.status == Status.PAUSED -> fetch.resume(download.id)
-                download.status == Status.CANCELLED -> fetch.retry(download.id)
-                download.status == Status.FAILED -> fetch.retry(download.id)
+    // Fetch's own callback rather than LiveData: the notification buttons call these off the main thread.
+    internal fun resumeAll() {
+        fetch.getDownloads(Func { result ->
+            result.forEach { download ->
+                when (download.status) {
+                    Status.PAUSED -> fetch.resume(download.id)
+                    Status.CANCELLED, Status.FAILED -> fetch.retry(download.id)
+                    else -> {}
+                }
             }
-        }
+        })
     }
 
 
@@ -105,10 +100,8 @@ class FetchService(val context: Context, okHttpClientFactory: OkHttpClientFactor
 
     internal fun cancelAll() = fetch.cancelAll()
 
-    internal fun pauseAll() = getDownloads().observeForever {
-        it?.forEach { download ->
-            fetch.pause(download.id)
-        }
+    internal fun pauseAll() {
+        fetch.getDownloads(Func { result -> result.forEach { fetch.pause(it.id) } })
     }
 
     internal fun remove(download: Download) = fetch.remove(download.id)
@@ -126,7 +119,18 @@ class FetchService(val context: Context, okHttpClientFactory: OkHttpClientFactor
         }
     })
 
-    internal fun deleteGroup(group: Int) = fetch.deleteGroup(group)
+    /** A folder id is only unique on its own server, so deleting a series also matches the server. */
+    internal fun deleteSeries(group: Int, url: String, keepTag: String? = null) {
+        fetch.getDownloads(Func { result ->
+            result.filter { it.group == group && isSameAuthority(it.url, url) && (keepTag == null || it.tag != keepTag) }
+                    .forEach { delete(it) }
+        })
+    }
+    private fun isSameAuthority(first: String, second: String) = try {
+        URL(first).authority.equals(URL(second).authority, ignoreCase = true)
+    } catch (e: Exception) {
+        false
+    }
 
     internal fun deleteNotInList(doNotDeleteList: MutableList<Book>) {
         fetch.getDownloads(Func { fetchDownloads ->
@@ -135,6 +139,7 @@ class FetchService(val context: Context, okHttpClientFactory: OkHttpClientFactor
                     .forEach { entry ->
                         entry.value.forEach { download ->
                             val isDoNotDeleteListValid = doNotDeleteList[0].getXmlId() == entry.key
+                                    && isSameAuthority(download.url, doNotDeleteList[0].getAcquisitionUrl())
                             val isContains = doNotDeleteList.any { it.getAcquisitionUrl() == download.url }
                             if (isDoNotDeleteListValid && !isContains) {
                                 delete(download)

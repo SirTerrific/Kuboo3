@@ -216,7 +216,6 @@ class AboutPagerAdapter(val context: Context) : androidx.viewpager.widget.PagerA
         add(License("daimajia/NumberProgressBar", licenses.NUMBER_PROGRESS_BAR))
         add(License("diego-gomez-olvera/RtlViewPager", licenses.APACHE_V2))
         add(License("edmund-wagner/junrar", licenses.JUNRAR))
-        add(License("franmontiel/PersistentCookieJar", licenses.APACHE_V2))
         add(License("gabrielemariotti/changeloglib", licenses.APACHE_V2))
         add(License("google/dagger", licenses.APACHE_V2))
         add(License("google/gson", licenses.APACHE_V2))

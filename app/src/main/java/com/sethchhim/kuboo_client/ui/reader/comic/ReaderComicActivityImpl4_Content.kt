@@ -54,24 +54,24 @@ open class ReaderComicActivityImpl4_Content : ReaderComicActivityImpl3_Menu() {
 
     private fun startSinglePaneMode() {
         showLoadingDialog(loadingStage = LoadingStage.SINGLE)
-        populateSinglePaneList()
         loadPreviewImage()
-        onReaderListChanged()
-    }
+        populateSinglePaneList { onReaderListChanged() }
+        }
 
     private fun startDualPaneMode() {
         //populate single list
-        populateSinglePaneList()
         loadPreviewImage()
-        when (viewModel.isReaderDualPaneListEmpty()) {
-            true -> {
-                //populate dual list and observe
-                showLoadingDialog(loadingStage = LoadingStage.DUAL)
-                populateDualPaneList().observe(this, Observer { onReaderListChanged() })
+        populateSinglePaneList {
+            when (viewModel.isReaderDualPaneListEmpty()) {
+                true -> {
+                    //populate dual list and observe
+                    showLoadingDialog(loadingStage = LoadingStage.DUAL)
+                    populateDualPaneList().observe(this, Observer { onReaderListChanged() })
+                }
+                false ->
+                    //or reuse existing dual list
+                    onReaderListChanged()
             }
-            false ->
-                //or reuse existing dual list
-                onReaderListChanged()
         }
     }
 

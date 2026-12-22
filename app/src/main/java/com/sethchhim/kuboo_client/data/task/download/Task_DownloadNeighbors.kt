@@ -29,7 +29,7 @@ class Task_DownloadNeighbors(val book: Book) : Task_LocalBase() {
     private fun searchForNeighbors(fetchList: List<Download>, downloadList: List<Book>) {
         var position = -2
 
-        val list = downloadList.filter { it.getXmlId() == book.getXmlId() }
+        val list = downloadList.filter { it.isMatchXmlId(book) && it.isMatchServer(book) }
 
         list.forEachIndexed { i, b ->
             if (b.isMatch(book)) {

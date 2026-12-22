@@ -21,7 +21,6 @@ class ViewModel(internal val browserRepository: BrowserRepository,
                 private val fetchRepository: FetchRepository,
                 private val latestRepository: LatestRepository,
                 private val localRepository: LocalRepository,
-                private val logRepository: LogRepository,
                 private val loginRepository: LoginRepository,
                 private val pdfRepository: PdfRepository,
                 private val readerRepository: ReaderRepository,
@@ -184,16 +183,12 @@ class ViewModel(internal val browserRepository: BrowserRepository,
 
     //fetch
     internal fun startFetchDownloads(login: Login, list: List<Book>, savePath: String) {
-        list.forEach {
-            it.currentPage = 0
-            it.isFinished
-        }
+        // a copy: the caller clears its selection before the download queue has answered
+        val books = list.toList()
+        books.forEach { it.currentPage = 0 }
         val isSavePathValid = savePath.isNotEmpty()
         when (isSavePathValid) {
-            true -> {
-                fetchRepository.startDownloads(login, list, savePath)
-                downloadsRepository.addDownloads(list, savePath)
-            }
+            true -> fetchRepository.startDownloads(login, books, savePath) { downloadsRepository.addDownloads(it) }
             false -> Timber.e("Fetch download cancelled because save path is not valid! size[${list.size}] savePath[$savePath]")
         }
     }
@@ -286,7 +281,6 @@ class ViewModel(internal val browserRepository: BrowserRepository,
     internal fun putRemoteUserApi(book: Book) = remoteRepository.putRemoteUserApi(getActiveLogin(), book)
 
     //log
-    internal fun getLogList() = logRepository.getLogList()
 
     //pdf
     internal fun initPdf(filePath: String) = pdfRepository.initPdf(filePath)

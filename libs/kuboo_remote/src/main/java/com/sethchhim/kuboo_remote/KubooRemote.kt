@@ -2,8 +2,13 @@ package com.sethchhim.kuboo_remote
 
 import androidx.lifecycle.MutableLiveData
 import android.content.Context
+import android.net.Uri
 import com.sethchhim.kuboo_remote.client.OkHttpClientFactory
 import com.sethchhim.kuboo_remote.client.OkHttpHelper
+import com.sethchhim.kuboo_remote.util.setFinishedMark
+import okhttp3.CacheControl
+import org.apache.commons.io.input.BoundedInputStream
+import timber.log.Timber
 import com.sethchhim.kuboo_remote.model.Book
 import com.sethchhim.kuboo_remote.model.Login
 import com.sethchhim.kuboo_remote.service.remote.FetchService
@@ -26,23 +31,42 @@ class KubooRemote(context: Context, val networkIO: Executor, val mainThread: Exe
 
     fun pingServer(login: Login, stringUrl: String) = Task_Ping(this, login, stringUrl).liveData
 
-    fun getListByUrl(login: Login, stringUrl: String) = Task_RemoteBookList(this, login, stringUrl).liveData
+    fun getListByUrl(login: Login, stringUrl: String) =
+            request(login, stringUrl, "BookList", CacheControl.FORCE_NETWORK, silentWhenCancelled = true) {
+                okHttpHelper.parseService.parseOpds(login, it) as List<Book>
+            }
 
-    fun getPaginationByBook(login: Login, stringUrl: String) = Task_RemotePagination(this, login, stringUrl).liveData
+    fun getPaginationByBook(login: Login, stringUrl: String) =
+            request(login, stringUrl, "Pagination", maxBytes = 8 * 1024) { okHttpHelper.parseService.parsePagination(it) }
 
-    fun getFirstByBook(login: Login, book: Book, stringUrl: String) = Task_RemoteFirstBook(this, login, book, stringUrl).liveData
+    fun getFirstByBook(login: Login, book: Book, stringUrl: String) =
+            request(login, stringUrl, "FirstBook.${book.id}", maxBytes = 50 * 1024) {
+                okHttpHelper.parseService.parseOpds(login, it, 1).firstOrNull()
+            }
 
-    fun getItemCountByBook(login: Login, stringUrl: String) = Task_RemoteItemCount(this, login, stringUrl).liveData
+    fun getItemCountByBook(login: Login, stringUrl: String) =
+            request(login, stringUrl, "ItemCount", maxBytes = 4 * 1024) { okHttpHelper.parseService.parseItemCount(it) }
 
-    fun getListByQuery(login: Login, stringQuery: String) = Task_RemoteSearch(this, login, stringQuery).liveData
+    fun getListByQuery(login: Login, stringQuery: String) =
+            request(login, login.server + "?search=true&searchstring=" + Uri.encode(stringQuery), "Search") {
+                okHttpHelper.parseService.parseOpds(login, it) as List<Book>
+            }
 
-    fun getNeighbors(login: Login, book: Book, stringUrl: String) = Task_RemoteNeighbors(this, login, book, stringUrl).liveData
+    fun getNeighbors(login: Login, book: Book, stringUrl: String) =
+            request(login, stringUrl, "Neighbors") { okHttpHelper.parseService.parseNeighbor(login, book, it) }
 
-    fun getNeighborsNextPage(login: Login, book: Book, stringUrl: String) = Task_RemoteNeighborsNextPage(this, login, book, stringUrl).liveData
+    fun getNeighborsNextPage(login: Login, book: Book, stringUrl: String) =
+            request(login, stringUrl, "NeighborsNextPage") { okHttpHelper.parseService.parseNeighborNextPage(login, book, it) }
 
-    fun getSeriesNeighborsRemote(login: Login, book: Book, stringUrl: String, seriesLimit: Int) = Task_RemoteSeriesNeighbors(this, login, book, stringUrl, seriesLimit).liveData
+    fun getSeriesNeighborsRemote(login: Login, book: Book, stringUrl: String, seriesLimit: Int) =
+            request(login, stringUrl, "SeriesNeighbors", CacheControl.FORCE_NETWORK) {
+                okHttpHelper.parseService.parseSeriesNeighbors(login, book, it, seriesLimit) as List<Book>?
+            }
 
-    fun getSeriesNeighborsNextPageRemote(login: Login, stringUrl: String, seriesLimit: Int) = Task_RemoteSeriesNeighborsNextPage(this, login, stringUrl, seriesLimit).liveData
+    fun getSeriesNeighborsNextPageRemote(login: Login, stringUrl: String, seriesLimit: Int) =
+            request(login, stringUrl, "SeriesNeighborsNextPage", CacheControl.FORCE_NETWORK) {
+                okHttpHelper.parseService.parseSeriesNeighborsNextPage(login, it, seriesLimit) as List<Book>?
+            }
 
     fun getFile(login: Login, stringUrl: String, saveDir: File) = Task_RemoteDownloadFile(this, login, stringUrl, saveDir).liveData
 
@@ -78,22 +102,8 @@ class KubooRemote(context: Context, val networkIO: Executor, val mainThread: Exe
 
     fun delete(download: Download) = fetchService.delete(download)
 
-    fun deleteSeries(download: Download) = fetchService.deleteGroup(download.group)
-
-    fun deleteSeries(book: Book, keepBook: Boolean): Any =
-            when (keepBook) {
-                true -> fetchService.getDownloads().observeForever {
-                    it?.let {
-                        it
-                                .filter { it.group == book.getXmlId() }
-                                .forEach {
-                                    val isMatchBook = it.tag?.toInt() == book.id
-                                    if (!isMatchBook) fetchService.delete(it)
-                                }
-                    }
-                }
-                false -> fetchService.deleteGroup(book.getXmlId())
-            }
+    fun deleteSeries(book: Book, keepBook: Boolean) =
+            fetchService.deleteSeries(book.getXmlId(), book.getAcquisitionUrl(), if (keepBook) "${book.id}" else null)
 
     fun getRemoteUserApi(login: Login, book: Book) = Task_RemoteUserApiGet(this, login, book).liveData
 
@@ -105,14 +115,13 @@ class KubooRemote(context: Context, val networkIO: Executor, val mainThread: Exe
 
     fun removeFinishedFromRemoteUserApi(login: Login, book: Book) = putRemoteUserApi(login, book.apply { isFinished = false })
 
-    fun addFinishedToRemoteUserApi(login: Login, list: List<Book>): MutableLiveData<Boolean> {
-        list.forEach { it.isFinished = true }
-        return Task_RemoteUserApiUpdate(this, login, list).liveData
-    }
+    fun addFinishedToRemoteUserApi(login: Login, list: List<Book>) = markList(login, list, true)
 
-    fun removeFinishedFromRemoteUserApi(login: Login, list: List<Book>): MutableLiveData<Boolean> {
-        list.forEach { it.isFinished = false }
-        return Task_RemoteUserApiUpdate(this, login, list).liveData
+    fun removeFinishedFromRemoteUserApi(login: Login, list: List<Book>) = markList(login, list, false)
+
+    private fun markList(login: Login, list: List<Book>, finished: Boolean): MutableLiveData<Boolean> {
+        val sendable = list.filter { it.setFinishedMark(finished) }
+        return Task_RemoteUserApiUpdate(this, login, sendable).liveData
     }
 
     fun isImageWide(loginItem: Login, stringUrl: String) = Task_RemoteIsImageWide(this, loginItem, stringUrl).liveData
@@ -123,12 +132,37 @@ class KubooRemote(context: Context, val networkIO: Executor, val mainThread: Exe
 
     fun getFetchDownloads() = fetchService.getDownloads()
 
-    fun startDownloads(login: Login, list: List<Book>, savePath: String) = fetchService.download(login, list, savePath)
+    fun startDownloads(login: Login, list: List<Book>, savePath: String, onResolved: (List<Book>) -> Unit) =
+            fetchService.download(login, list, savePath, onResolved)
 
     fun deleteDownload(book: Book) = fetchService.delete(book)
 
     fun deleteDownload(download: Download) = fetchService.delete(download)
 
     fun deleteFetchDownloadsNotInList(doNotDeleteList: MutableList<Book>) = fetchService.deleteNotInList(doNotDeleteList)
+
+    /** GET [stringUrl], parse the body off the main thread, post the result or null on any failure. */
+    private fun <T> request(login: Login, stringUrl: String, tag: String, cacheControl: CacheControl? = null,
+                            maxBytes: Long? = null, silentWhenCancelled: Boolean = false, parse: (String) -> T?): MutableLiveData<T?> {
+        val liveData = MutableLiveData<T?>()
+        networkIO.execute {
+            val result: T? = try {
+                okHttpHelper.getCall(login, stringUrl, tag, cacheControl).execute().use { response ->
+                    val body = response.body
+                    if (!response.isSuccessful || body == null) null
+                    else {
+                        val stream = maxBytes?.let { BoundedInputStream(body.byteStream(), it) } ?: body.byteStream()
+                        parse(stream.bufferedReader().readText())
+                    }
+                }
+            } catch (e: Exception) {
+                if (silentWhenCancelled && (e.message == "Canceled" || e.message == "Socket closed")) return@execute
+                Timber.d("message[${e.message}] url[$stringUrl]")
+                null
+            }
+            mainThread.execute { liveData.value = result }
+        }
+        return liveData
+    }
 
 }

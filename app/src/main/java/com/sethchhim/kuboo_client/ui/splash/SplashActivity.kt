@@ -1,5 +1,7 @@
 package com.sethchhim.kuboo_client.ui.splash
 
+import com.sethchhim.kuboo_client.service.NotificationService
+import javax.inject.Inject
 import android.content.Intent
 import android.os.Bundle
 import com.sethchhim.kuboo_client.Constants
@@ -10,12 +12,15 @@ import timber.log.Timber
 
 class SplashActivity : BaseActivity() {
 
+    @Inject lateinit var notificationService: NotificationService
+
     private val preloadTaskList = mutableListOf<Task_PreloadBase>()
     private var preloadFinishCount = 0
     private var preloadTime = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (intent.getBooleanExtra(Constants.ARG_CANCEL_COMPLETED, false)) notificationService.cancelCompleted()
         preloadTaskList.populate()
         preloadTaskList.execute()
     }

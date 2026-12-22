@@ -174,7 +174,6 @@ HTTP NON TROUVÉ
     <string name="main_latest">"Dernièrs"</string>
     <string name="main_latest_added">"Dernièrs ajouts"</string>
     <string name="main_latest_no_items_found">"Aucun élément trouvé!"</string>
-    <string name="main_log">"Journal d'événements"</string>
     <string name="main_more">"AUTRES"</string>
     <string name="main_no_server_detected">"Aucun serveur détecté!"</string>
     <!-- Fuzzy -->

@@ -26,7 +26,7 @@ class ParserZip : ParserBase(), Parser {
             }
         }
 
-        mEntries.sortBy { it.name }
+        mEntries.sortWith(compareBy(NATURAL_ORDER) { it.name })
     }
 
     override fun numPages() = mEntries.size

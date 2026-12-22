@@ -15,65 +15,43 @@ class HandlerOpds(private val login: Login, private val saxList: MutableList<Boo
 
     private val entity = OpdsEntity()
 
-    private var entry = false
-    private var id = false
-    private var title = false
-    private var author = false
-    private var content = false
-    private var linkAcquisition = false
-    private var linkSubsection = false
-    private var linkThumbnail = false
-    private var linkXMLPath = false
-    private var linkPrevious = false
-    private var linkNext = false
-    private var linkPse = false
-    private var totalPages = false
+    // the parser may hand one element's text over in several pieces
+    private var capture: String? = null
+    private val text = StringBuilder()
+    private fun capture(element: String) {
+        capture = element
+        text.setLength(0)
+    }
 
     @Throws(SAXException::class)
     override fun startElement(uri: String, localName: String, qName: String, attributes: Attributes) {
-        if (qName.equals("ENTRY", ignoreCase = true)) entry = true
-        if (qName.equals("ID", ignoreCase = true)) id = true
-        if (qName.equals("NAME", ignoreCase = true)) author = true
-        if (qName.equals("TITLE", ignoreCase = true)) title = true
-        if (qName.equals("CONTENT", ignoreCase = true)) {
-            if (attributes.isValueValid("type")) {
-                if (attributes.getValue("type") == "html") content = true
-            }
-        }
+        val element = qName.uppercase()
+        if (element == "ID" || element == "NAME" || element == "TITLE") capture(element)
+        if (element == "CONTENT" && attributes.getValue("type") == "html") capture(element)
         if (qName.equals("LINK", ignoreCase = true)) {
             if (attributes.isValueValid("rel")) {
                 when {
                     attributes.getValue("rel").equals("http://opds-spec.org/acquisition", ignoreCase = true) -> {
                         entity.LinkAcquisition = attributes.getValue("href")
-                        linkAcquisition = true
                     }
                     attributes.getValue("rel").equals("subsection", ignoreCase = true) -> {
                         entity.LinkSubsection = attributes.getValue("href")
-                        linkSubsection = true
                     }
                     attributes.getValue("rel").equals("http://opds-spec.org/image/thumbnail", ignoreCase = true) -> {
                         entity.LinkThumbnail = attributes.getValue("href")
-                        linkThumbnail = true
                     }
                     attributes.getValue("rel").equals("self", ignoreCase = true) -> {
                         entity.LinkXmlPath = attributes.getValue("href")
-                        linkXMLPath = true
                     }
                     attributes.getValue("rel").equals("previous", ignoreCase = true) -> {
                         entity.LinkPrevious = attributes.getValue("href")
-                        linkPrevious = true
                     }
                     attributes.getValue("rel").equals("next", ignoreCase = true) -> {
                         entity.LinkNext = attributes.getValue("href")
-                        linkNext = true
                     }
                     attributes.getValue("rel").equals("http://vaemendis.net/opds-pse/stream", ignoreCase = true) -> {
                         entity.LinkPse = StringEscapeUtils.escapeXml10(attributes.getValue("href"))
-                        linkPse = true
-                        if (attributes.isValueValid("pse:count")) {
-                            entity.TotalPages = attributes.getValue("pse:count")
-                            totalPages = true
-                        }
+                        if (attributes.isValueValid("pse:count")) entity.TotalPages = attributes.getValue("pse:count")
                     }
                 }
             }
@@ -82,41 +60,24 @@ class HandlerOpds(private val login: Login, private val saxList: MutableList<Boo
 
     @Throws(SAXException::class)
     override fun endElement(uri: String, localName: String, qName: String) {
+        if (qName.uppercase() == capture) {
+            when (capture) {
+                "ID" -> entity.Id = text.toString()
+                "TITLE" -> entity.Title = text.toString()
+                "NAME" -> entity.Author = text.toString()
+                "CONTENT" -> entity.Content = text.toString()
+            }
+            capture = null
+        }
         if (qName.equals("ENTRY", ignoreCase = true)) {
             saxList.add(entity.toBook())
-            entry = false
             if (saxList.size > maxResults) throw SAXException("Results greater than maxResults: $maxResults")
         }
     }
 
     @Throws(SAXException::class)
     override fun characters(ch: CharArray, start: Int, length: Int) {
-        when {
-            id -> {
-                entity.Id = String(ch, start, length)
-                id = false
-            }
-            title -> {
-                entity.Title = String(ch, start, length)
-                title = false
-            }
-            author -> {
-                entity.Author = String(ch, start, length)
-                author = false
-            }
-            content -> {
-                entity.Content = String(ch, start, length)
-                content = false
-            }
-            linkAcquisition -> linkAcquisition = false
-            linkSubsection -> linkSubsection = false
-            linkThumbnail -> linkThumbnail = false
-            linkXMLPath -> linkXMLPath = false
-            linkPrevious -> linkPrevious = false
-            linkNext -> linkNext = false
-            linkPse -> linkPse = false
-            totalPages -> totalPages = false
-        }
+        if (capture != null) text.append(ch, start, length)
     }
 
     private fun OpdsEntity.toBook(): Book {

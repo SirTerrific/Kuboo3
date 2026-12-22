@@ -123,7 +123,7 @@ class BrowserRepository {
     internal fun addSelected(book: Book) {
         val isNotContains = !selectedList.contains(book)
         if (isNotContains) {
-            selectedList.add(book.apply { currentPage = 0 })
+            selectedList.add(book)
             Timber.i("Selected list add ${book.title}")
         }
     }

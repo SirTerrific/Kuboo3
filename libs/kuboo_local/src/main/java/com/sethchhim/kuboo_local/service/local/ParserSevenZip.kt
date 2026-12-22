@@ -22,7 +22,7 @@ class ParserSevenZip : ParserBase(), Parser {
             if (isImage(entry.name)) images.add(entry)
             if (isComicInfo(entry.name)) handleComicInfo(sevenZFile.getInputStream(entry))
         }
-        mEntries = images.sortedBy { it.name }
+        mEntries = images.sortedWith(compareBy(NATURAL_ORDER) { it.name })
     }
 
     override fun numPages() = mEntries.size

@@ -48,11 +48,6 @@
 -dontwarn okio.**
 -dontwarn com.squareup.**
 
-#retrofit
--dontnote retrofit2.Platform
--dontwarn retrofit2.Platform$Java8
--keepattributes Signature
--keepattributes Exceptions
 
 #jsoup
 -keep class org.jsoup.**
@@ -68,15 +63,8 @@
 -keep public class * extends com.chad.library.adapter.base.BaseViewHolder
 -keepclassmembers public class * extends com.chad.library.adapter.base.BaseViewHolder { *; }
 
-#epubparser
--keep public class com.github.mertakdut.**{ *; }
--keep public class org.simpleframework.**{ *; }
--keep class org.simpleframework.xml.**{ *; }
--keep class org.simpleframework.xml.core.**{ *; }
--keep class org.simpleframework.xml.util.**{ *; }
+#epublib and friends
 -keepattributes *Annotation*
--keepattributes Signature
--keepattributes Exceptions
 
 #apache
 -dontpreverify
@@ -110,3 +98,10 @@
 -keepclassmembernames class kotlinx.** {
     volatile <fields>;
 }
+
+#gson
+# The server list is saved as json keyed by field name: renaming these fields makes every saved
+# server unreadable after an update. PersistentCookieJar's rules used to keep them by accident.
+-keepclassmembers class com.sethchhim.kuboo_remote.model.Login { <fields>; }
+# read from the server's json by name
+-keepclassmembers class com.sethchhim.kuboo_client.data.glide.ImageMeta { <fields>; }

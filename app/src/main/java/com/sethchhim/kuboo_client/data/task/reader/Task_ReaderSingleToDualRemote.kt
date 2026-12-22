@@ -20,7 +20,7 @@ class Task_ReaderSingleToDualRemote(lifecycleOwner: LifecycleOwner, kubooRemote:
             val stringUrl = pageUrl.page0.substring(startIndex, lastIndex).plus("10")
 
             kubooRemote.isImageWide(loginItem, stringUrl).observe(lifecycleOwner, Observer { result ->
-                val isFirst = index == 1
+                val isFirst = index == 0
                 val isWide = result ?: false
                 if (isFirst || isWide) pageUrl.page1 = KEY_SINGLE
                 resultList.add(pageUrl)

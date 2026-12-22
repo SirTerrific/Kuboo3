@@ -77,7 +77,11 @@ open class ReaderEpubActivityImpl3_Content : ReaderEpubActivityImpl2_Overlay(), 
     override fun onLongPressEpubReaderView() {}
 
     private fun onFileIsValid() {
-        epubReaderView.openEpubFile(file.path)
+        if (!epubReaderView.openEpubFile(file.path)) {
+            toast(getString(R.string.reader_something_went_wrong))
+            finish()
+            return
+        }
         loadPreviewImage()
         epubReaderView.restoreSettings(
                 backgroundColor = Settings.EPUB_BACKGROUND_COLOR,

@@ -1,7 +1,6 @@
 package com.sethchhim.epublibdroid_kotlin
 
 import android.content.Context
-import androidx.appcompat.app.AlertDialog
 import android.util.AttributeSet
 import android.webkit.WebView
 import com.sethchhim.epublibdroid_kotlin.custom.EpubReaderListener
@@ -41,16 +40,10 @@ open class EpubReaderViewImpl0_View @JvmOverloads constructor(context: Context, 
     protected fun setWebViewSettings() {
         settings.apply {
             javaScriptEnabled = true
+            // images and styles are extracted to the cache and read from there; off by default since Android 11
+            allowFileAccess = true
             defaultTextEncodingName = "UTF-8"
         }
     }
 
-    private fun alertDialog(title: String, Message: String) {
-        val alertDialog = AlertDialog.Builder(context).create()
-        alertDialog.setTitle(title)
-        alertDialog.setMessage(Message)
-        alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "OK"
-        ) { dialog, which -> dialog.dismiss() }
-        alertDialog.show()
-    }
 }

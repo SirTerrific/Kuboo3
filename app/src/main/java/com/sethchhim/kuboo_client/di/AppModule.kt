@@ -47,12 +47,11 @@ class AppModule {
             fetchRepository: FetchRepository,
             latestRepository: LatestRepository,
             localRepository: LocalRepository,
-            logRepository: LogRepository,
             loginRepository: LoginRepository,
             pdfRepository: PdfRepository,
             readerRepository: ReaderRepository,
             recentRepository: RecentRepository,
-            remoteRepository: RemoteRepository) = ViewModel(browserRepository, downloadsRepository, favoriteRepository, fetchRepository, latestRepository, localRepository, logRepository, loginRepository, pdfRepository, readerRepository, recentRepository, remoteRepository)
+            remoteRepository: RemoteRepository) = ViewModel(browserRepository, downloadsRepository, favoriteRepository, fetchRepository, latestRepository, localRepository, loginRepository, pdfRepository, readerRepository, recentRepository, remoteRepository)
 
     @Provides
     @AppScope
@@ -77,10 +76,6 @@ class AppModule {
     @Provides
     @AppScope
     fun provideLocalRepository(kubooLocal: KubooLocal) = LocalRepository(kubooLocal)
-
-    @Provides
-    @AppScope
-    fun provideLogRepository() = LogRepository()
 
     @Provides
     @AppScope
@@ -141,10 +136,6 @@ class AppModule {
     @Provides
     @AppScope
     fun provideGlideUtil() = GlideUtil()
-
-    @Provides
-    @AppScope
-    fun provideLogUtil(appExecutors: AppExecutors, appDatabaseDao: AppDatabaseDao) = LogUtil(appExecutors, appDatabaseDao)
 
     @Provides
     @AppScope

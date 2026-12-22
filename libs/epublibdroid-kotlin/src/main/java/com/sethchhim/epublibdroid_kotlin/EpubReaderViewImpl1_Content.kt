@@ -3,13 +3,10 @@ package com.sethchhim.epublibdroid_kotlin
 import android.animation.ObjectAnimator
 import android.content.Context
 import android.graphics.BitmapFactory
-import androidx.appcompat.app.AlertDialog
 import android.util.AttributeSet
 import android.util.Log
-import android.util.TypedValue
 import android.view.Menu
 import android.view.MenuItem
-import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -20,11 +17,9 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import nl.siegmann.epublib.domain.Book
-import nl.siegmann.epublib.domain.Spine
 import nl.siegmann.epublib.domain.TOCReference
 import nl.siegmann.epublib.epub.EpubReader
 import nl.siegmann.epublib.service.MediatypeService
-import org.json.JSONObject
 import java.io.*
 import java.util.*
 
@@ -32,30 +27,19 @@ open class EpubReaderViewImpl1_Content @JvmOverloads constructor(context: Contex
 
     private var isLoading = false
     private var chapterNumber = 0
-    private var selectedText = ""
     private var chapterList = ArrayList<Chapter>()
     private var progress = 0f
     private var pageNumber = 0
     private var resourceLocation = ""
 
-    private var METHOD_HIGHLIGHT = 1
-    private var METHOD_UNDERLINE = 2
-    private var METHOD_STRIKETHROUGH = 3
-
     private var textSelectionMode = false
-    private var mActionMode: android.view.ActionMode? = null
     private var actionModeCallback: SelectActionModeCallback? = null
 
     private lateinit var book: Book
 
-    init {
-        this.addJavascriptInterface(JavaScriptInterface(), "js")
-    }
-
     inner class SelectActionModeCallback : android.view.ActionMode.Callback {
         override fun onCreateActionMode(mode: android.view.ActionMode, menu: Menu): Boolean {
             Log.d("onCreateActionMode", "triggered")
-            mActionMode = mode
             textSelectionMode = true
             epubReaderListener.onTextSelectionModeChangeListener(true)
             return true
@@ -78,7 +62,8 @@ open class EpubReaderViewImpl1_Content @JvmOverloads constructor(context: Contex
         }
     }
 
-    fun openEpubFile(epubLocation: String) {
+    /** False when the file cannot be read as a book. */
+    fun openEpubFile(epubLocation: String): Boolean {
         var epubInputStream: InputStream? = null
         try {
             epubInputStream = BufferedInputStream(FileInputStream(epubLocation))
@@ -106,10 +91,7 @@ open class EpubReaderViewImpl1_Content @JvmOverloads constructor(context: Contex
             //Log.d("EpubReaderRL",resourceLocation);
             chapterList.clear()
 
-            when (book.tableOfContents.tocReferences.isNotEmpty()) {
-                true -> processChaptersByTOC(book.tableOfContents.tocReferences)
-                false -> processChaptersBySpine(book.spine)
-            }
+            chapterList.addAll(spineChapters(book))
         } catch (e: Exception) {
 
         } finally {
@@ -122,6 +104,7 @@ open class EpubReaderViewImpl1_Content @JvmOverloads constructor(context: Contex
 
             }
         }
+        return chapterList.isNotEmpty()
     }
 
     fun loadPosition(chapterNumber: Int, chapterProgress: Float) {
@@ -304,10 +287,6 @@ open class EpubReaderViewImpl1_Content @JvmOverloads constructor(context: Contex
         null
     }
 
-    fun getChapterContent(): String {
-        return chapterList[chapterNumber].content
-    }
-
     fun getTotalContentHeight(): Int {
         return (this.contentHeight * resources.displayMetrics.density).toInt()
     }
@@ -369,68 +348,6 @@ open class EpubReaderViewImpl1_Content @JvmOverloads constructor(context: Contex
         }
     }
 
-
-    private fun listChaptersDialog() {
-        try {
-            val ChapterListString = ArrayList<String>()
-            for (i in chapterList.indices) {
-                ChapterListString.add(chapterList[i].name)
-            }
-            val items = ChapterListString.toTypedArray()
-            val alertbuilder = AlertDialog.Builder(context, R.style.DarkDialog)
-            alertbuilder.setTitle("Select the Chapter")
-            alertbuilder.setItems(items) { dialog, item -> loadPosition(item, 0f) }
-            val alert = alertbuilder.create()
-            alert.show()
-        } catch (e: Exception) {
-        }
-    }
-
-    private fun processChaptersByTOC(tocReferences: List<TOCReference>) {
-        for (ref in tocReferences) {
-            val builder = StringBuilder()
-            try {
-                val reader = BufferedReader(InputStreamReader(ref.resource.inputStream))
-                while (true) {
-                    val line = reader.readLine() ?: break
-                    builder.append(line)
-                }
-            } catch (e: Exception) {
-            }
-
-            chapterList.add(Chapter(ref.title, builder.toString(), ref.completeHref))
-            if (ref.children.size > 0) {
-                processChaptersByTOC(ref.children)
-            }
-        }
-    }
-
-    private fun processChaptersBySpine(spine: Spine?) {
-        var chapterNumber = 1
-        if (spine != null) {
-            for (i in 0 until spine.size()) {
-                val builder = StringBuilder()
-                try {
-                    val reader = BufferedReader(InputStreamReader(spine.getResource(i).inputStream))
-                    while (true) {
-                        val line = reader.readLine() ?: break
-                        builder.append(line)
-                    }
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                }
-
-                chapterList.add(Chapter(if (spine.getResource(i).title != null) spine.getResource(i).title else chapterNumber.toString() + "", builder.toString(), spine.getResource(i).href))
-                //Log.d("EpubReaderContent",builder.toString());
-                chapterNumber++
-            }
-        } else {
-            Log.d("EpubReader", "Spine is null!")
-        }
-    }
-
-    private fun convertIntoPixel(dp: Int) = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp.toFloat(), context.resources.displayMetrics))
-
     private fun deleteFiles(file: File) {
         if (file.isDirectory) {
             val files = file.listFiles()   //All files and sub folders
@@ -444,123 +361,11 @@ open class EpubReaderViewImpl1_Content @JvmOverloads constructor(context: Contex
             file.delete()
     }
 
-    fun processTextSelection() {
-        val js = "\tvar sel = window.getSelection();\n" +
-                "\tvar jsonData ={};\n" +
-                "\tif(!sel.isCollapsed) {\n" +
-                "\t\tvar range = sel.getRangeAt(0);\n" +
-                "\t\tstartNode = range.startContainer;\n" +
-                "\t\tendNode = range.endContainer;\n" +
-                "\t\tjsonData['selectedText'] = range.toString();\n" +
-                "\t\tjsonData['startOffset'] = range.startOffset;  // where the range starts\n" +
-                "\t\tjsonData['endOffset'] = range.endOffset;      // where the range ends\n" +
-                "\t\tjsonData['startNodeData'] = startNode.data;                       // the actual selected text\n" +
-                "\t\tjsonData['startNodeHTML'] = startNode.parentElement.innerHTML;    // parent element innerHTML\n" +
-                "\t\tjsonData['startNodeTagName'] = startNode.parentElement.tagName;   // parent element tag name\n" +
-                "\t\tjsonData['endNodeData'] = endNode.data;                       // the actual selected text\n" +
-                "\t\tjsonData['endNodeHTML'] = endNode.parentElement.innerHTML;    // parent element innerHTML\n" +
-                "\t\tjsonData['endNodeTagName'] = endNode.parentElement.tagName;   // parent element tag name\n" +
-                "\t\tjsonData['status'] = 1;\n" +
-                "\t}else{\n" +
-                "\t\tjsonData['status'] = 0;\n" +
-                "\t}\n" +
-                "\treturn (JSON.stringify(jsonData));"
-        this.evaluateJavascript("(function(){$js})()"
-        ) { value ->
-            //Log.v("EpubReader", "SELECTION>19:" + value);
-            //Log.v("EpubReader", "SELECTION_P>19:" +  value.substring(1,value.length()-1).replaceAll("\\\\\"","\""));
-            //Log.v("EpubReader", "SELECTION_P>19:" +  value.substring(1,value.length()-1).replaceAll("\\\\\"","\"").replaceAll("\\\\\\\\\"","\\\\\"").replaceAll("\\\\\\\"","\\\\\"").replaceAll("\\\\\\\\\\\"","\\\\\""));
-            var text = ""
-            try {
-                val json = value.substring(1, value.length - 1).replace("\\\\\"".toRegex(), "\"").replace("\\\\\\\\\"".toRegex(), "\\\\\"").replace("\\\\\\\"".toRegex(), "\\\\\"").replace("\\\\\\\\\\\"".toRegex(), "\\\\\"")
-                val `object` = JSONObject(json)
-                text = `object`.getString("selectedText")
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            val selectedTextJson = JSONObject()
-            try {
-                selectedTextJson.put("DataString", value)
-                selectedTextJson.put("chapterNumber", chapterNumber)
-                selectedTextJson.put("SelectedText", text)
-            } catch (e: Exception) {
-                selectedText = ""
-            }
-
-            selectedText = selectedTextJson.toString()
-        }
-    }
-
-    fun Annotate(jsonData: String, selectionMethod: Int, hashcolor: String) {
-        //Log.d("EpubReader","AnnotateCalled");
-        //Log.d("Annotate",jsonData);
-        //Log.d("Annotate",jsonData.replace("'", "\\'").replace("\"","\\\""));
-        var js: String
-        js = "\tvar data = JSON.parse($jsonData);\n"
-        js = js + "\tvar selectedText = data['selectedText'];\n" +
-                "\tvar startOffset = data['startOffset'];\n" +
-                "\tvar endOffset = data['endOffset'];\n" +
-                "\tvar startNodeData = data['startNodeData'];\n" +
-                "\tvar startNodeHTML = data['startNodeHTML'];\n" +
-                "\tvar startNodeTagName = data['startNodeTagName'];\n" +
-                "\tvar endNodeData = data['endNodeData'];\n" +
-                "\tvar endNodeHTML = data['endNodeHTML'];\n" +
-                "\tvar endNodeTagName = data['endNodeTagName'];\n" +
-                "    var tagList = document.getElementsByTagName(startNodeTagName);\n" +
-                "    for (var i = 0; i < tagList.length; i++) {\n" +
-                "        if (tagList[i].innerHTML == startNodeHTML) {\n" +
-                "            var startFoundEle = tagList[i];\n" +
-                "        }\n" +
-                "    }\n" +
-                "\tvar nodeList = startFoundEle.childNodes;\n" +
-                "    for (var i = 0; i < nodeList.length; i++) {\n" +
-                "        if (nodeList[i].data == startNodeData) {\n" +
-                "            var startNode = nodeList[i];\n" +
-                "        }\n" +
-                "    }\n" +
-                "\tvar tagList = document.getElementsByTagName(endNodeTagName);\n" +
-                "    for (var i = 0; i < tagList.length; i++) {\n" +
-                "        if (tagList[i].innerHTML == endNodeHTML) {\n" +
-                "            var endFoundEle = tagList[i];\n" +
-                "        }\n" +
-                "    }\n" +
-                "    var nodeList = endFoundEle.childNodes;\n" +
-                "    for (var i = 0; i < nodeList.length; i++) {\n" +
-                "        if (nodeList[i].data == endNodeData) {\n" +
-                "            var endNode = nodeList[i];\n" +
-                "        }\n" +
-                "    }\n" +
-                "    var range = document.createRange();\n" +
-                "\trange.setStart(startNode, startOffset);\n" +
-                "    range.setEnd(endNode, endOffset);\n" +
-                "    var sel = window.getSelection();\n" +
-                "\tsel.removeAllRanges();\n" +
-                "\tdocument.designMode = \"on\";\n" +
-                "\tsel.addRange(range);\n"
-        if (selectionMethod == METHOD_HIGHLIGHT)
-            js = "$js\tdocument.execCommand(\"HiliteColor\", false, \"$hashcolor\");\n"
-        if (selectionMethod == METHOD_UNDERLINE)
-            js = "$js\tdocument.execCommand(\"underline\");\n"
-        if (selectionMethod == METHOD_STRIKETHROUGH)
-            js = "$js\tdocument.execCommand(\"strikeThrough\");\n"
-        js = js + "\tsel.removeAllRanges();\n" +
-                "\tdocument.designMode = \"off\";\n" +
-                "\treturn \"{\\\"status\\\":1}\";\n"
-        loadJavascript(js)
-    }
-
     override fun startActionMode(callback: android.view.ActionMode.Callback, ModeType: Int): android.view.ActionMode? {
         Log.d("startActionMode", "triggered")
         val parent = parent ?: return null
         actionModeCallback = SelectActionModeCallback()
         return parent.startActionModeForChild(this, actionModeCallback)
-    }
-
-    fun ExitSelectionMode() {
-        mActionMode!!.finish()
-        val js = "window.getSelection().removeAllRanges();"
-        loadJavascript(js)
     }
 
     protected fun String.applyCssStyle(): String {
@@ -576,48 +381,6 @@ open class EpubReaderViewImpl1_Content @JvmOverloads constructor(context: Contex
                 "line-height: " + Settings.LINE_HEIGHT + "px}" +
                 "</style>"
         return cssStyle + (if (addBodyStart) "<body>" else "") + this + if (addBodyEnd) "</body>" else ""
-    }
-
-    inner class JavaScriptInterface {
-        @JavascriptInterface
-        fun selection(value: String) {
-            //Log.v("EpubReader", "SELECTION<=19:" + value);
-            var text = ""
-            try {
-                val `object` = JSONObject(value)
-                if (`object`.has("selectedText"))
-                    text = `object`.getString("selectedText")
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            if (text != "") {
-                val selectedTextJson = JSONObject()
-                try {
-                    selectedTextJson.put("DataString", value)
-                    selectedTextJson.put("chapterNumber", chapterNumber)
-                    selectedTextJson.put("SelectedText", text)
-                } catch (e: Exception) {
-                    selectedText = ""
-                }
-
-                selectedText = selectedTextJson.toString()
-            }
-        }
-
-        fun selection2(value: String) {
-            //Log.v("EpubReader", "SELECTION2<=19:" + value);
-        }
-
-        @JavascriptInterface
-        fun annotate(response: String) {
-            //Log.v("EpubReader","annotate<=19 "+response);
-        }
-
-        @JavascriptInterface
-        fun deselect(response: String) {
-            //Log.v("EpubReader","Deselect<=19 "+response);
-        }
     }
 
     private fun loadJavascript(js: String) = evaluateJavascript("(function(){$js})()") {
@@ -645,4 +408,26 @@ open class EpubReaderViewImpl1_Content @JvmOverloads constructor(context: Contex
 internal fun resolveInside(root: File, href: String): File? {
     val file = File(root, href)
     return if (file.canonicalPath.startsWith(root.canonicalPath + File.separator)) file else null
+}
+
+/** Every file of the spine in order, titled by the table of contents where it names one. */
+internal fun spineChapters(book: Book): List<Chapter> {
+    val titles = HashMap<String, String>()
+    fun collect(references: List<TOCReference>) {
+        for (reference in references) {
+            val href = reference.resource?.href
+            if (href != null && reference.title != null && !titles.containsKey(href)) titles[href] = reference.title
+            collect(reference.children)
+        }
+    }
+    collect(book.tableOfContents.tocReferences)
+    return (0 until book.spine.size()).map { index ->
+        val resource = book.spine.getResource(index)
+        val content = try {
+            resource.inputStream.bufferedReader().use { it.readLines().joinToString("") }
+        } catch (e: Exception) {
+            ""
+        }
+        Chapter(titles[resource.href] ?: resource.title ?: "${index + 1}", content, resource.href)
+    }
 }

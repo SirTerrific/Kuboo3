@@ -105,14 +105,15 @@ class TrackingService {
         val remainingCount = Settings.DOWNLOAD_TRACKING_LIMIT - seriesNeighbors.size
         val url = book.server.resolveLink(book.linkNext)
         viewModel.getSeriesNeighborsNextPageRemote(login, url, seriesLimit = remainingCount).observeForever {
-            when (it == null) {
-                true -> Timber.e("Tracking of book failed to getSeriesNeighborsNextPageRemote: title[${book.title}]")
-                false -> {
-                    it!!.forEach { it.isFavorite = true }
-                    seriesNeighbors.addAll(it)
-                }
+            if (it == null) {
+                // an incomplete list would delete downloads that are still wanted
+                Timber.e("Tracking of book failed to getSeriesNeighborsNextPageRemote: title[${book.title}]")
+                onFinished()
+            } else {
+                it.forEach { next -> next.isFavorite = true }
+                seriesNeighbors.addAll(it)
+                handleResultFinal(login, book, seriesNeighbors, startTime, onFinished)
             }
-            handleResultFinal(login, book, seriesNeighbors, startTime, onFinished)
         }
     }
 

@@ -44,7 +44,7 @@ class Task_RecentInsert(login: Login, book: Book, setTimeAccessed: Boolean) : Ta
 
     private fun AppDatabaseDao.deleteAllThatMatchSeries(book: Book) {
         getAllBookRecent()
-                .filter { book.isMatchXmlId(it.toBook()) }
+                .filter { book.isMatchServer(it.toBook()) && book.isMatchXmlId(it.toBook()) }
                 .forEach { appDatabaseDao.deleteRecent(it) }
     }
 

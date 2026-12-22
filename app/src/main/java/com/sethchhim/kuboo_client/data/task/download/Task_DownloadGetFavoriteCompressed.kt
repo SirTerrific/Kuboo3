@@ -18,7 +18,7 @@ class Task_DownloadGetFavoriteCompressed : Task_LocalBase() {
                 val favoriteCompressedList = mutableListOf<Book>()
                 result.forEach {
                             val isFavorite = it.isFavorite
-                            val isNotContainsSeries = !favoriteCompressedList.containsSeries(it.getXmlId())
+                            val isNotContainsSeries = !favoriteCompressedList.containsSeries(it)
                             when (isFavorite) {
                                 true -> if (isNotContainsSeries) favoriteCompressedList.add(it)
                                 false -> favoriteCompressedList.add(it)

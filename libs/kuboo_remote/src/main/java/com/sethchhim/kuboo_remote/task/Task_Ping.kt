@@ -41,29 +41,4 @@ class Task_Ping(val kubooRemote: KubooRemote, val login: Login, val stringUrl: S
         kubooRemote.mainThread.execute { liveData.value = Response(response.code, response.message, response.isSuccessful) }
     }
 
-    private fun handleAuthentication() {
-        Task_Authenticate(kubooRemote, login).liveData.observeForever { result ->
-            when (result) {
-                true -> retry()
-                false -> kubooRemote.mainThread.execute { liveData.value = null }
-            }
-        }
-    }
-
-    private fun retry() {
-        Timber.d("retry")
-        kubooRemote.networkIO.execute {
-            try {
-                login.setTimeAccessed()
-                val call = okHttpHelper.getCall(login, stringUrl, javaClass.simpleName)
-                val response = call.execute()
-                handleResponse(response)
-                response.close()
-            } catch (e: Exception) {
-                Timber.e("message[${e.message}] url[$stringUrl]")
-                kubooRemote.mainThread.execute { liveData.value = null }
-            }
-        }
-    }
-
 }

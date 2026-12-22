@@ -8,6 +8,23 @@ import java.io.InputStream
 import java.io.StringReader
 import javax.xml.parsers.SAXParserFactory
 
+private val NAME_CHUNK = Regex("\\d+|\\D+")
+
+/** Page order as a reader expects it: page2 before page10. */
+internal val NATURAL_ORDER = Comparator<String> { first, second ->
+    val a = NAME_CHUNK.findAll(first).map { it.value }.toList()
+    val b = NAME_CHUNK.findAll(second).map { it.value }.toList()
+    for (i in 0 until minOf(a.size, b.size)) {
+        val result = if (a[i][0].isDigit() && b[i][0].isDigit()) {
+            val x = a[i].trimStart('0')
+            val y = b[i].trimStart('0')
+            if (x.length != y.length) x.length - y.length else x.compareTo(y)
+        } else a[i].compareTo(b[i], ignoreCase = true)
+        if (result != 0) return@Comparator result
+    }
+    if (a.size != b.size) a.size - b.size else first.compareTo(second)
+}
+
 open class ParserBase {
 
     var filePath = ""

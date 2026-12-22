@@ -9,19 +9,9 @@
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <exclude domain="database" path="ROOM_DATABASE"/>
-        <exclude domain="database" path="ROOM_DATABASE-shm"/>
-        <exclude domain="database" path="ROOM_DATABASE-wal"/>
-        <exclude domain="database" path="ROOM_DATABASE_DEBUG"/>
-        <exclude domain="database" path="ROOM_DATABASE_DEBUG-shm"/>
-        <exclude domain="database" path="ROOM_DATABASE_DEBUG-wal"/>
+        <exclude domain="database" path="."/>
     </cloud-backup>
     <device-transfer>
-        <exclude domain="database" path="ROOM_DATABASE"/>
-        <exclude domain="database" path="ROOM_DATABASE-shm"/>
-        <exclude domain="database" path="ROOM_DATABASE-wal"/>
-        <exclude domain="database" path="ROOM_DATABASE_DEBUG"/>
-        <exclude domain="database" path="ROOM_DATABASE_DEBUG-shm"/>
-        <exclude domain="database" path="ROOM_DATABASE_DEBUG-wal"/>
+        <exclude domain="database" path="."/>
     </device-transfer>
 </data-extraction-rules>

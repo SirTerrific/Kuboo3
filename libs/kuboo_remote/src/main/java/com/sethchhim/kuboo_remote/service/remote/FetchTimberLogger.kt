@@ -15,20 +15,23 @@ internal class FetchTimberLogger : Logger {
 
     override var enabled = true
 
+    // Fetch's messages print whole requests, and a release build keeps warnings and up:
+    // debug stays debug, and the password is masked in what is kept.
+    private fun String.masked() = replace(Regex("Basic [A-Za-z0-9+/=]+"), "Basic ***")
     override fun d(message: String) {
-        if (enabled) Timber.w("fetch: $message")
+        if (enabled) Timber.d("fetch: ${message.masked()}")
     }
 
     override fun d(message: String, throwable: Throwable) {
-        if (enabled) Timber.w(throwable, "fetch: $message")
+        if (enabled) Timber.d(throwable, "fetch: ${message.masked()}")
     }
 
     override fun e(message: String) {
-        if (enabled) Timber.e("fetch: $message")
+        if (enabled) Timber.e("fetch: ${message.masked()}")
     }
 
     override fun e(message: String, throwable: Throwable) {
-        if (enabled) Timber.e(throwable, "fetch: $message")
+        if (enabled) Timber.e(throwable, "fetch: ${message.masked()}")
     }
 
 }

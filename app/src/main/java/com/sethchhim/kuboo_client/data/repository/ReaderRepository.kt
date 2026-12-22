@@ -6,6 +6,7 @@ import com.sethchhim.kuboo_client.Extensions.printPageUrls
 import com.sethchhim.kuboo_client.Settings
 import com.sethchhim.kuboo_client.data.model.Dimension
 import com.sethchhim.kuboo_client.data.model.PageUrl
+import com.sethchhim.kuboo_client.data.task.reader.applyReadingDirection
 import com.sethchhim.kuboo_client.data.task.reader.Task_ReaderSingleToDualLocal
 import com.sethchhim.kuboo_client.data.task.reader.Task_ReaderSingleToDualRemote
 import com.sethchhim.kuboo_client.util.SystemUtil
@@ -47,25 +48,7 @@ class ReaderRepository(private val systemUtil: SystemUtil, private val kubooLoca
         false -> setReaderList(singlePaneList)
     }
 
-    private fun MutableList<PageUrl>.sortByRtl(): MutableList<PageUrl> {
-        //rtl mode needs to switch currentPage positions if non-single
-        forEach {
-            if (it.page1 != KEY_SINGLE) {
-                val pageUrlList = mutableListOf<String>()
-                pageUrlList.add(it.page0)
-                pageUrlList.add(it.page1)
-
-                when (Settings.RTL) {
-                    true -> pageUrlList.sortByDescending { it }
-                    false -> pageUrlList.sortBy { it }
-                }
-
-                it.page0 = pageUrlList[0]
-                it.page1 = pageUrlList[1]
-            }
-        }
-        return this
-    }
+    private fun MutableList<PageUrl>.sortByRtl() = apply { applyReadingDirection(this, Settings.RTL) }
 
     internal fun clearReaderLists() {
         singlePaneList.clear()

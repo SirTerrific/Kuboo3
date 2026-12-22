@@ -11,7 +11,6 @@ import com.sethchhim.kuboo_remote.util.resolveLink
 import kotlinx.parcelize.Parcelize
 import timber.log.Timber
 import java.io.File
-import java.net.URL
 import java.text.NumberFormat
 import java.util.*
 
@@ -231,9 +230,11 @@ data class Book(
     }
 
 
-    private fun URL.guessFileName(): String {
-        val fileExtension = MimeTypeMap.getFileExtensionFromUrl(this.toString())
-        return URLUtil.guessFileName(this.toString(), null, fileExtension)
+    /** One folder per server and book: "01.cbz" of two series used to land in the same file. */
+    fun getDownloadPath(savePath: String): String {
+        val url = getAcquisitionUrl()
+        val fileName = URLUtil.guessFileName(url, null, MimeTypeMap.getFileExtensionFromUrl(url))
+        return listOf(savePath, "${Integer.toHexString(server.hashCode())}_$id", fileName).joinToString(File.separator)
     }
 
 //    fun setSinglePageNumber(isDualPane: Boolean, currentItem: Int, singlePageUrlList: ArrayList<PageUrl>, widePageUrlList: ArrayList<PageUrl>) {

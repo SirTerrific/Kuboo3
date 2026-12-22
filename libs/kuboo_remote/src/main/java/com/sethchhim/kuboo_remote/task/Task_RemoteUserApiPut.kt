@@ -17,6 +17,10 @@ class Task_RemoteUserApiPut(kubooRemote: KubooRemote, login: Login, book: Book) 
     init {
         kubooRemote.networkIO.execute {
             try {
+                if (!isOwnServer) {
+                    kubooRemote.mainThread.execute { liveData.value = false }
+                    return@execute
+                }
                 val call = okHttpHelper.putCall(login, stringUrl, getRequestBody())
                 val response = call.execute()
                 if (response.isSuccessful) {
@@ -44,6 +48,8 @@ class Task_RemoteUserApiPut(kubooRemote: KubooRemote, login: Login, book: Book) 
             if (result == true) {
                 val secondCall = call.clone()
                 secondCall.retry()
+            } else {
+                liveData.value = false
             }
         }
     }
@@ -59,6 +65,7 @@ class Task_RemoteUserApiPut(kubooRemote: KubooRemote, login: Login, book: Book) 
             }
         } catch (e: Exception) {
             Timber.e("message[${e.message}] secondAttempt[true]")
+            kubooRemote.mainThread.execute { liveData.value = false }
         }
     }
 

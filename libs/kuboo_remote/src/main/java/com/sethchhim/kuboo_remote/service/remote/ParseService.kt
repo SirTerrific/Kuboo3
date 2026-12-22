@@ -55,17 +55,21 @@ class ParseService {
     }
 
 
-    internal fun parseSeriesNeighbors(login: Login, book: Book, stringXml: String, seriesLimit: Int, maxResults: Int = Int.MAX_VALUE): MutableList<Book> {
+    /** Null when the answer cannot be trusted (unreadable, or [book] is not in it): delete nothing then. */
+    internal fun parseSeriesNeighbors(login: Login, book: Book, stringXml: String, seriesLimit: Int, maxResults: Int = Int.MAX_VALUE): MutableList<Book>? {
         val startTime = System.currentTimeMillis()
         val neighbors = mutableListOf<Book>()
         try {
             val saxList = mutableListOf<Book>()
             getSaxParser().parse(getInputSource(stringXml), HandlerOpds(login, saxList, maxResults))
+            if (saxList.none { it.id == book.id }) return null
             saxList.searchForSeriesNeighbors(book, neighbors, seriesLimit)
         } catch (e: SAXException) {
+            return null
             // do nothing
         } catch (e: Exception) {
             e.printStackTrace()
+            return null
         } finally {
             val endTime = System.currentTimeMillis() - startTime
             if (isDebugParse) Timber.i("Parse series neighbor complete [$endTime ms]")
@@ -73,17 +77,19 @@ class ParseService {
         return neighbors
     }
 
-    internal fun parseSeriesNeighborsNextPage(login: Login, stringXml: String, seriesLimit: Int, maxResults: Int = Int.MAX_VALUE): MutableList<Book> {
+    internal fun parseSeriesNeighborsNextPage(login: Login, stringXml: String, seriesLimit: Int, maxResults: Int = Int.MAX_VALUE): MutableList<Book>? {
         val startTime = System.currentTimeMillis()
         val neighbors = mutableListOf<Book>()
         try {
             val saxList = mutableListOf<Book>()
             getSaxParser().parse(getInputSource(stringXml), HandlerOpds(login, saxList, maxResults))
             saxList.searchForSeriesNeighborsNextPage(neighbors, seriesLimit)
-        } catch (e: SAXException) {
+            } catch (e: SAXException) {
+                return null
             // do nothing
         } catch (e: Exception) {
             e.printStackTrace()
+            return null
         } finally {
             val endTime = System.currentTimeMillis() - startTime
             if (isDebugParse) Timber.i("Parse series neighbor next page complete [$endTime ms]")

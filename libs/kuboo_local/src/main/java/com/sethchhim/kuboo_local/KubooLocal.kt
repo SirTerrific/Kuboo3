@@ -17,6 +17,7 @@ class KubooLocal(val diskIO: Executor, val mainThread: Executor) {
     }
 
     fun cleanupParser() {
+        if (!::parser.isInitialized) return
         parser.filePath = ""
         parser.chapterInfo = ChapterInfo()
         parser.destroy()

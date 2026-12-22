@@ -15,6 +15,7 @@ class Task_RemoteUserApiUpdate(kubooRemote: KubooRemote, login: Login, list: Lis
 
     init {
         kubooRemote.mainThread.execute {
+            if (list.isEmpty()) liveData.value = true
             list.forEach { book ->
                 Task_RemoteUserApiPut(kubooRemote, login, book).liveData.observeForever {
                     resultSize += 1

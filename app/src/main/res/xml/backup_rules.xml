@@ -11,10 +11,5 @@
     are not backed up either. Only the preferences are.
 -->
 <full-backup-content>
-    <exclude domain="database" path="ROOM_DATABASE"/>
-    <exclude domain="database" path="ROOM_DATABASE-shm"/>
-    <exclude domain="database" path="ROOM_DATABASE-wal"/>
-    <exclude domain="database" path="ROOM_DATABASE_DEBUG"/>
-    <exclude domain="database" path="ROOM_DATABASE_DEBUG-shm"/>
-    <exclude domain="database" path="ROOM_DATABASE_DEBUG-wal"/>
+    <exclude domain="database" path="."/>
 </full-backup-content>

@@ -40,6 +40,9 @@ jobs:
       - name: Unit tests
         run: ./gradlew test --stacktrace
 
+      - name: Lint
+        run: ./gradlew lintDebug --stacktrace
+
       - name: Assemble debug
         run: ./gradlew assembleDebug --stacktrace
 

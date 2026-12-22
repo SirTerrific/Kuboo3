@@ -74,9 +74,15 @@ class GlideRemoteFetcher internal constructor(private val client: Call.Factory, 
                         when (url.toStringUrl().contains(KUBOO_IMAGE_META_PATH)) {
                             true -> onResponseKubooImageMeta()
                             false -> handleResponse()
-                        }
-                    }
-                }
+                            }
+                            } else {
+                                fail(response)
+                            }
+                            }
+                            private fun fail(response: Response) {
+                                response.close()
+                                callback.onLoadFailed(IOException("HTTP ${response.code} ${response.message}"))
+                            }
 
                 private fun onResponseKubooImageMeta() {
                     try {
@@ -111,6 +117,8 @@ class GlideRemoteFetcher internal constructor(private val client: Call.Factory, 
                             responseBody = response.body
                             if (response.isSuccessful && responseBody != null) {
                                 handleResponse()
+                            } else {
+                                fail(response)
                             }
                         }
                     })

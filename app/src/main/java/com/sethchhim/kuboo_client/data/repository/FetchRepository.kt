@@ -127,9 +127,14 @@ class FetchRepository : FetchListener {
         false -> Timber.w("Network is not allowed! disableCellular[${Settings.DISABLE_CELLULAR}] isNetworkAllowed[${systemUtil.isNetworkAllowed()}]")
     }
 
-    internal fun startDownloads(login: Login, list: List<Book>, savePath: String) = when (systemUtil.isNetworkAllowed()) {
-        true -> kubooRemote.startDownloads(login, list, savePath)
-        false -> Timber.w("Network is not allowed! disableCellular[${Settings.DISABLE_CELLULAR}] isNetworkAllowed[${systemUtil.isNetworkAllowed()}]")
+    internal fun startDownloads(login: Login, list: List<Book>, savePath: String, onResolved: (List<Book>) -> Unit) {
+        when (systemUtil.isNetworkAllowed()) {
+            true -> kubooRemote.startDownloads(login, list, savePath, onResolved)
+            false -> {
+                Timber.w("Network is not allowed! disableCellular[${Settings.DISABLE_CELLULAR}]")
+                onResolved(list.onEach { it.filePath = it.getDownloadPath(savePath) })
+            }
+        }
     }
 
 }

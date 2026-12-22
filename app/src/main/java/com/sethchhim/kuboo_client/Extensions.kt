@@ -186,7 +186,7 @@ object Extensions {
         val favoriteCompressedList = mutableListOf<Book>()
         forEach {
             val isFavorite = it.isFavorite
-            val isNotContainsSeries = !favoriteCompressedList.containsSeries(it.getXmlId())
+            val isNotContainsSeries = !favoriteCompressedList.containsSeries(it)
             when (isFavorite) {
                 true -> if (isNotContainsSeries) favoriteCompressedList.add(it)
                 false -> favoriteCompressedList.add(it)
@@ -285,12 +285,8 @@ object Extensions {
         isEnabled = true
     }
 
-    internal fun MutableList<Book>.containsSeries(xmlId: Int): Boolean {
-        forEach {
-            if (it.getXmlId() == xmlId) return true
-        }
-        return false
-    }
+    internal fun MutableList<Book>.containsSeries(book: Book) =
+            any { it.isMatchXmlId(book) && it.isMatchServer(book) }
 
     internal fun MutableList<Book>.isFirstInSeries(download: Download): Boolean {
         filter { it.getXmlId() == download.group }.forEachIndexed { index, book ->

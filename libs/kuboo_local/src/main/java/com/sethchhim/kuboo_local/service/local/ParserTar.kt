@@ -22,7 +22,7 @@ class ParserTar : ParserBase(), Parser {
             if (isImage(entry.name)) images.add(entry)
             if (isComicInfo(entry.name)) handleComicInfo(tarFile.getInputStream(entry))
         }
-        mEntries = images.sortedBy { it.name }
+        mEntries = images.sortedWith(compareBy(NATURAL_ORDER) { it.name })
     }
 
     override fun numPages() = mEntries.size

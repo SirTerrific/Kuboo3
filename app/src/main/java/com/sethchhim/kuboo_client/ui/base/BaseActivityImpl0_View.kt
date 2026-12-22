@@ -28,7 +28,6 @@ import javax.inject.Inject
 open class BaseActivityImpl0_View : DaggerAppCompatActivity() {
 
     @Inject lateinit var dialogUtil: DialogUtil
-    @Inject lateinit var logUtil: LogUtil
     @Inject lateinit var glideUtil: GlideUtil
     @Inject lateinit var sharedPrefsHelper: SharedPrefsHelper
     @Inject lateinit var systemUtil: SystemUtil
