@@ -88,7 +88,7 @@ open class MainActivityImpl2_Selection : MainActivityImpl1_Content() {
 
     protected fun startSelectionAddFinished(): Boolean {
         viewModel.addFinishFromSelectedList().observe(this, Observer { result ->
-            result?.let { if (it) disableSelectionMode() }
+            result?.let { if (it) disableSelectionMode(changeTitle = true) }
         })
 
         if (!Settings.MARK_FINISHED) dialogUtil.getSnackBarMarkFinished(frameLayout).apply {
@@ -100,7 +100,7 @@ open class MainActivityImpl2_Selection : MainActivityImpl1_Content() {
 
     protected fun startSelectionDeleteFinished(): Boolean {
         viewModel.removeFinishFromSelectedList().observe(this, Observer { result ->
-            result?.let { if (it) disableSelectionMode() }
+            result?.let { if (it) disableSelectionMode(changeTitle = true) }
         })
         return true
     }
@@ -108,7 +108,8 @@ open class MainActivityImpl2_Selection : MainActivityImpl1_Content() {
     private fun loadColorState(holder: BrowserContentAdapter.BrowserHolder, book: Book) = (getCurrentFragment() as? BrowserBaseFragment)?.contentAdapter?.loadColorState(holder, book)
 
     private fun getBrowserContentType() = try {
-        (getCurrentFragment() as? BrowserBaseFragment)?.contentRecyclerView?.contentType
+        // the outgoing screen pauses before the incoming one has its view
+        (getCurrentFragment() as? BrowserBaseFragment)?.takeIf { it.view != null }?.contentRecyclerView?.contentType
     } catch (e: UninitializedPropertyAccessException) {
         null
     }

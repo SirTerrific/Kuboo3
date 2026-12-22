@@ -32,12 +32,12 @@ class KubooRemote(context: Context, val networkIO: Executor, val mainThread: Exe
     fun pingServer(login: Login, stringUrl: String) = Task_Ping(this, login, stringUrl).liveData
 
     fun getListByUrl(login: Login, stringUrl: String) =
-            request(login, stringUrl, "BookList", CacheControl.FORCE_NETWORK, silentWhenCancelled = true) {
+            request(login, stringUrl, "Task_RemoteBookList", CacheControl.FORCE_NETWORK, silentWhenCancelled = true) {
                 okHttpHelper.parseService.parseOpds(login, it) as List<Book>
             }
 
     fun getPaginationByBook(login: Login, stringUrl: String) =
-            request(login, stringUrl, "Pagination", maxBytes = 8 * 1024) { okHttpHelper.parseService.parsePagination(it) }
+            request(login, stringUrl, "Task_RemotePagination", maxBytes = 8 * 1024) { okHttpHelper.parseService.parsePagination(it) }
 
     fun getFirstByBook(login: Login, book: Book, stringUrl: String) =
             request(login, stringUrl, "FirstBook.${book.id}", maxBytes = 50 * 1024) {
